@@ -1,0 +1,33 @@
+---
+// Small country flag for place names like "Butwal, Nepal" or "Starkville, MS, USA".
+// The country is the last comma-separated part. Flags come from the flag-icons package
+// and are inlined as data URIs at build time, so nothing extra loads in the browser.
+const svgs = import.meta.glob('/node_modules/flag-icons/flags/4x3/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const byCode: Record<string, string> = {};
+for (const [path, svg] of Object.entries(svgs)) byCode[path.split('/').pop()!.replace('.svg', '')] = svg;
+
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const aliases: Record<string, string> = {
+  usa: 'us', us: 'us', unitedstates: 'us', unitedstatesofamerica: 'us', america: 'us',
+  uk: 'gb', unitedkingdom: 'gb', england: 'gb', scotland: 'gb', wales: 'gb', greatbritain: 'gb',
+  southkorea: 'kr', korea: 'kr', northkorea: 'kp', russia: 'ru', vietnam: 'vn', iran: 'ir', laos: 'la',
+  czechia: 'cz', czechrepublic: 'cz', turkey: 'tr', turkiye: 'tr', ivorycoast: 'ci', drc: 'cd',
+};
+const names = new Intl.DisplayNames(['en'], { type: 'region' });
+for (const code of Object.keys(byCode)) {
+  if (code.length !== 2) continue;
+  try { const n = names.of(code.toUpperCase()); if (n) aliases[norm(n)] ??= code; } catch {}
+}
+
+interface Props { place?: string }
+const { place = '' } = Astro.props;
+const country = place.split(',').pop()?.trim() ?? '';
+const code = aliases[norm(country)];
+const svg = code && byCode[code];
+---
+{svg && <img class="flag" src={`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`} alt={country} title={country} width="20" height="15" />}
+
+<style>
+  .flag { display: inline-block; width: 1.35em; height: auto; aspect-ratio: 4 / 3; margin-left: .45em; vertical-align: -0.15em;
+    border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+</style>

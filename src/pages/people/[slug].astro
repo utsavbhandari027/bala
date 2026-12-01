@@ -4,25 +4,45 @@ import PageHero from '../../components/PageHero.astro';
 import Avatar from '../../components/Avatar.astro';
 import Icon from '../../components/Icon.astro';
 import PubItem from '../../components/PubItem.astro';
-import { currentPeople, alumni, projects, publications, teamById, url, shortName } from '../../lib/data';
+import Flag from '../../components/Flag.astro';
+import { currentPeople, alumni, projects, publications, autoPublications, url, shortName, safeEmail } from '../../lib/data';
 
 export function getStaticPaths() {
-  return [...currentPeople, ...alumni]
-    .filter((p) => p.category !== 'undergrad-intern')
-    .map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  return [...currentPeople, ...alumni].map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: any };
 const { Content } = p;
-const team = teamById(p.team);
 const myProjects = projects.filter((x) => (x.people ?? []).includes(p.slug));
 const myPubs = publications.filter((x) => (x.lab_authors ?? []).includes(p.slug));
-// lab_authors lets PubItem bold this person's name using their cite_names.
-const articles = [...(p.first_author_articles ?? [])].sort((a, b) => b.year - a.year).map((a) => ({ ...a, lab_authors: [p.slug] }));
+// Journal articles are shown only for people with an ORCID iD in links.orcid.
+// Hand-entered first-author articles and lab publications come first (they win on duplicates),
+// then the ones fetched from ORCID. lab_authors/bold make PubItem bold this person.
+const hasOrcid = /\d{4}-\d{4}-\d{4}-\d{3}[\dX]/.test(String((p.links ?? {}).orcid ?? ''));
+const titleKey = (t = '') => t.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+const seen = new Set<string>();
+const articles = (hasOrcid ? [
+  ...(p.first_author_articles ?? []), ...myPubs, ...(autoPublications[p.slug] ?? []),
+] : []).filter((a) => {
+  const keys = [a.doi && 'doi:' + a.doi.toLowerCase(), 't:' + titleKey(a.title)].filter(Boolean) as string[];
+  if (keys.some((k) => seen.has(k))) return false;
+  keys.forEach((k) => seen.add(k));
+  return true;
+}).map((a) => ({ ...a, lab_authors: [p.slug] })).sort((a, b) => b.year - a.year);
+// Show only the most recent: 10 for the PI, 5 for everyone else.
+const articleLimit = p.category === 'pi' ? 10 : 5;
+const shownArticles = articles.slice(0, articleLimit);
 const timeline: any[] = p.timeline ?? [];
 const interests: string[] = p.research_interests ?? [];
-const chips = [['🏠', p.hometown], ['📍', p.location], ['🧰', p.position]].filter(([, v]) => v);
+const awards: string[] = p.awards ?? [];
+const memberships: string[] = p.memberships ?? [];
+const chips = [['🏠', p.hometown, true], ['📍', p.location, true], ['🧰', p.position, false]].filter(([, v]) => v);
 const hasAbout = p.hasBody || interests.length > 0 || chips.length > 0;
 const L = p.links ?? {};
+const classification = p.status === 'alumni' ? 'Alumni'
+  : p.category === 'pi' ? 'Principal investigator'
+  : p.category === 'associate' ? 'Research Associate'
+  : p.category === 'student' ? (p.role.startsWith('MS') ? 'MS Student' : 'PhD Student')
+  : 'Visiting Scholar';
 const links = [
   ['Personal website', L.website, 'globe'], ['LinkedIn', L.linkedin, 'linkedin'], ['GitHub', L.github, 'github'],
   ['Google Scholar', L.scholar, 'scholar'], ['ORCID', L.orcid, 'orcid'], ['ResearchGate', L.researchgate, 'researchgate'],
@@ -30,8 +50,16 @@ const links = [
 ].filter(([, v]) => v);
 const name = shortName(p.name);
 ---
-<Base title={name.replace(/^Dr\.\s*/, '')} description={`${p.name} — ${p.role}, Bala Lab, Mississippi State University.`}>
-  <PageHero eyebrow={team ? team.name : p.category === 'pi' ? 'Principal investigator' : 'Bala Lab'} title={name} lede={p.program || p.role} back={{ label: 'People', href: url('/people/') }}>
+<Base title={name.replace(/^Dr\.\s*/, '')} description={`${p.name}, ${p.role}, Bala Lab, Mississippi State University.`}>
+  <PageHero eyebrow={classification} title={name} lede={p.program || p.role} back={{ label: 'People', href: url('/people/') }}>
+    <div slot="top" class="portrait rise"><Avatar person={p} size={260} /></div>
+    {(p.email || p.phone || p.office) && (
+      <ul class="contact rise-3">
+        {p.email && <li>{safeEmail(p.email)}</li>}
+        {p.phone && <li>{p.phone}</li>}
+        {p.office && <li>{p.office}</li>}
+      </ul>
+    )}
     {links.length > 0 && (
       <ul class="socials rise-3">
         {links.map(([label, href, icon]) => <li><a href={href} aria-label={label} title={label}><Icon name={icon} size={18} /></a></li>)}
@@ -41,15 +69,6 @@ const name = shortName(p.name);
 
   <section class="section">
     <div class="wrap">
-      <div class="who">
-        <Avatar person={p} size={120} />
-        <ul class="contact">
-          {p.email && <li><a href={`mailto:${p.email}`}>{p.email}</a></li>}
-          {p.phone && <li>{p.phone}</li>}
-          {p.office && <li class="muted">{p.office}</li>}
-        </ul>
-      </div>
-
       {(hasAbout || timeline.length > 0) && (
         <div class:list={['about', !(hasAbout && timeline.length > 0) && 'about--solo']}>
           {hasAbout && (
@@ -59,7 +78,7 @@ const name = shortName(p.name);
               {p.hasBody && <div class="prose"><Content /></div>}
               {interests.length > 0 && <div class="tags">{interests.map((r) => <span class="pill">{r}</span>)}</div>}
               {chips.length > 0 && (
-                <ul class="chips">{chips.map(([icon, text]) => <li><span aria-hidden="true">{icon}</span>{text}</li>)}</ul>
+                <ul class="chips">{chips.map(([icon, text, place]) => <li><span aria-hidden="true">{icon}</span>{text}{place && <Flag place={text} />}</li>)}</ul>
               )}
             </div>
           )}
@@ -82,13 +101,14 @@ const name = shortName(p.name);
     </div>
   </section>
 
-  {(articles.length > 0 || myProjects.length > 0 || myPubs.length > 0) && (
+  {(articles.length > 0 || myProjects.length > 0 || awards.length > 0 || memberships.length > 0) && (
     <section class="section bg-stone">
       <div class="wrap work">
         {articles.length > 0 && (
           <div>
-            <div class="head"><div class="eyebrow">Publications</div><h2>Selected first-author articles</h2></div>
-            <ul class="pub-list">{articles.map((a) => <PubItem pub={a} />)}</ul>
+            <div class="head"><div class="eyebrow">Publications</div><h2>Journal Articles</h2></div>
+            <ul class="pub-list">{shownArticles.map((a) => <PubItem pub={a} />)}</ul>
+            {p.category === 'pi' && articles.length > articleLimit && <a class="link" style="margin-top:20px" href={url('/publications/')}>All publications →</a>}
           </div>
         )}
         {myProjects.length > 0 && (
@@ -97,11 +117,20 @@ const name = shortName(p.name);
             <ul class="rows">{myProjects.map((x) => <li style="grid-template-columns:1fr"><a class="title" href={url(`/research/projects/${x.slug}/`)}>{x.title}</a></li>)}</ul>
           </div>
         )}
-        {myPubs.length > 0 && (
-          <div>
-            <div class="head"><div class="eyebrow">Publications</div><h2>Lab publications</h2></div>
-            <ul class="pub-list">{myPubs.slice(0, 6).map((x) => <PubItem pub={x} />)}</ul>
-            {myPubs.length > 6 && <a class="link" style="margin-top:20px" href={url('/publications/')}>All publications →</a>}
+        {(awards.length > 0 || memberships.length > 0) && (
+          <div class="honors">
+            {awards.length > 0 && (
+              <div>
+                <div class="head"><div class="eyebrow">Recognition</div><h2>Honors &amp; awards</h2></div>
+                <ul class="rows">{awards.map((a) => <li style="grid-template-columns:1fr">{a}</li>)}</ul>
+              </div>
+            )}
+            {memberships.length > 0 && (
+              <div>
+                <div class="head"><div class="eyebrow">Service</div><h2>Memberships</h2></div>
+                <ul class="rows">{memberships.map((m) => <li style="grid-template-columns:1fr">{m}</li>)}</ul>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -110,12 +139,16 @@ const name = shortName(p.name);
 </Base>
 
 <style>
-  .socials { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .portrait { margin: 0 0 28px; }
+  .portrait :global(.avatar) { width: clamp(180px, 42vw, 260px); height: clamp(180px, 42vw, 260px);
+    border: 6px solid rgba(255,255,255,.92); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .contact { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; font-size: .9375rem; color: var(--accent-200); word-break: break-word; }
+  .contact a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.4); }
+  .contact a:hover { text-decoration-color: var(--white); }
+  .socials { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); color: var(--white);
     transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
   .socials a:hover { background: var(--white); border-color: var(--white); color: var(--maroon); }
-  .who { display: flex; align-items: center; gap: 28px; padding-bottom: 40px; margin-bottom: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
-  .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9375rem; word-break: break-word; }
   .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
   .about--solo { grid-template-columns: 1fr; }
   .about h2 { margin-bottom: 24px; }
@@ -133,6 +166,7 @@ const name = shortName(p.name);
   .timeline h3 { margin: 4px 0 6px; }
   .timeline p { margin: 0; color: var(--ink-2); font-size: .9375rem; }
   .work { display: grid; gap: clamp(56px, 7vw, 88px); }
+  .honors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(40px, 6vw, 72px); }
+  .honors .head { margin-bottom: 20px; }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .who { flex-direction: column; align-items: flex-start; } }
 </style>

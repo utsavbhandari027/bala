@@ -1,12 +1,15 @@
 ---
 import FieldArt from './FieldArt.astro';
-interface Props { title: string; eyebrow?: string; lede?: string; back?: { label: string; href: string } }
-const { title, eyebrow, lede, back } = Astro.props;
+// Header content (eyebrow, title, intro, extras) is centered; pass center={false} to left-align.
+// slot "top": content shown above the eyebrow/title, e.g. a portrait photo.
+interface Props { title: string; eyebrow?: string; lede?: string; back?: { label: string; href: string }; center?: boolean }
+const { title, eyebrow, lede, back, center = true } = Astro.props;
 ---
-<header class="page-head on-dark">
+<header class:list={['page-head on-dark', center && 'page-head--center']}>
   <FieldArt />
   <div class="wrap">
     {back && <a class="back" href={back.href}>← {back.label}</a>}
+    <slot name="top" />
     {eyebrow && <div class="eyebrow rise">{eyebrow}</div>}
     <h1 class="rise-2" set:html={title} />
     {lede && <p class="lede rise-3" set:html={lede} />}

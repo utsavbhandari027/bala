@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bala Lab — design system
+   Bala Lab design system
    Mississippi State University brand palette
    (brand.msstate.edu/assets/materials/msstate_colors.pdf):
    MSState Maroon #5D1725 (PMS 505) leads; Light Grey #C1C6C8 (PMS 428) and
@@ -8,14 +8,14 @@
    ========================================================================== */
 
 :root {
-  --maroon:     #5D1725;   /* MSState Maroon — primary */
+  --maroon:     #5D1725;   /* MSState Maroon, primary */
   --maroon-700: #4A121D;
   --maroon-500: #7A2A3A;   /* hover */
   --deep:       #2E0B12;   /* darkest band (footer, hero base) */
   --deep-2:     #3D0F19;
   --deep-3:     #5D1725;   /* glow in dark bands */
-  --grey-light: #C1C6C8;   /* MSState Light Grey — support */
-  --grey-dark:  #777777;   /* MSState Dark Grey — support */
+  --grey-light: #C1C6C8;   /* MSState Light Grey, support */
+  --grey-dark:  #777777;   /* MSState Dark Grey, support */
   --gold:       #FFB81C;   /* secondary accent, used sparingly */
 
   /* Semantic roles */
@@ -124,8 +124,8 @@ img { max-width: 100%; height: auto; display: block; }
 .brand__copy span { color: var(--grey-dark); font-size: .68rem; font-weight: 700; letter-spacing: .13em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 30px); list-style: none; margin: 0; padding: 0; }
 .nav a { display: block; padding: 8px 0 7px; color: var(--ink); font: 700 .8rem/1 var(--font-sans); letter-spacing: .03em; border-bottom: 2px solid transparent; }
-.nav a:hover { color: var(--maroon); }
-.nav a[aria-current="page"] { color: var(--maroon); border-bottom-color: var(--gold); }
+.nav a:hover { color: var(--maroon); border-bottom-color: var(--maroon); }
+.nav a[aria-current="page"] { color: var(--maroon); border-bottom-color: var(--maroon); }
 .menu-btn { display: none; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); cursor: pointer; padding: 8px; }
 @media (max-width: 880px) {
   .site-header .wrap { height: 72px; }
@@ -148,6 +148,11 @@ img { max-width: 100%; height: auto; display: block; }
 .page-head .lede { max-width: 58ch; margin: 22px 0 0; font-size: 1.125rem; color: var(--accent-200); }
 .page-head .back { display: block; width: fit-content; margin-bottom: 24px; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-300); }
 .page-head .back:hover { color: var(--white); }
+.page-head--center .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.page-head--center:has(.portrait) { padding-top: clamp(40px, 6vw, 72px); }
+.page-head--center .back { align-self: flex-start; }
+.page-head--center h1 { max-width: 24ch; text-wrap: balance; }
+.page-head--center .lede { margin-left: auto; margin-right: auto; }
 .page-head__rows { position: absolute; right: -80px; top: 0; height: 100%; width: 55%; opacity: .5; pointer-events: none; }
 
 .cta { text-align: center; position: relative; overflow: hidden; }
@@ -165,7 +170,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 28px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); color: var(--ink);
   transition: border-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
-a.card:hover { color: var(--ink); border-color: var(--grey-light); box-shadow: 0 18px 40px -24px rgba(46,11,18,.35); transform: translateY(-3px); }
+a.card:hover { color: var(--ink); border-color: var(--maroon); box-shadow: 0 18px 40px -24px rgba(128,0,32,.65); transform: translateY(-3px); }
 a.card:hover h3 { color: var(--accent-600); }
 .card h3 { margin: 0; transition: color .2s; }
 .card p { margin: 0; color: var(--ink-2); font-size: .9375rem; }
@@ -178,9 +183,13 @@ a.card:hover h3 { color: var(--accent-600); }
 .avatar { --size: 96px; width: var(--size); height: var(--size); flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
   background: linear-gradient(135deg, var(--accent-50), #EBDCDF); color: var(--accent-600); font: 800 calc(var(--size) * .32)/1 var(--font-display); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.person { align-items: center; text-align: center; padding: 32px 20px 28px; }
-.person .avatar { margin-bottom: 10px; }
-.person p { font-size: .8125rem; color: var(--muted); }
+.person { position: relative; align-items: stretch; text-align: center; padding: 16px 16px 18px; gap: 0; overflow: hidden; }
+.person .avatar { width: 100%; height: auto; aspect-ratio: 4 / 5; margin: 0 0 16px; border-radius: 0; }
+.person h3 { font-size: 1.05rem; line-height: 1.15; }
+.person--alumni { align-items: center; padding: 28px 20px; }
+.person--alumni .avatar { width: 112px; height: 112px; aspect-ratio: auto; margin: 0 0 14px; border-radius: 50%; }
+a.card.person--alumni { border-color: transparent; background: transparent; }
+a.card.person--alumni:hover { border-color: transparent; box-shadow: none; transform: none; }
 
 /* ---------- Lists ---------- */
 .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
@@ -205,19 +214,37 @@ input[type="search"] { width: 100%; height: 52px; padding: 0 22px; font: 500 .93
 input[type="search"]:focus { outline: none; border-color: var(--maroon); box-shadow: 0 0 0 4px var(--accent-50); }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--deep); color: var(--accent-200); padding: 80px 0 28px; font-size: .9375rem; }
-.site-footer a { color: var(--accent-200); }
-.site-footer a:hover { color: var(--white); }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; }
-.site-footer h2 { font: 700 .75rem/1 var(--font-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--white); margin: 0 0 20px; }
-.site-footer .brand { color: var(--white); }
-.site-footer .brand__name span { color: var(--accent-300); }
-.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.site-footer address { font-style: normal; line-height: 1.8; }
-.footer-about p { max-width: 36ch; margin: 20px 0 16px; }
-.coords { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-300); }
-.footer-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: .8125rem; color: rgba(255,255,255,.45); }
-@media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }
+/* The artwork (2226×464) is the footer background, pinned to the bottom edge; the text sits
+   in its empty top-left sky. The footer is never shorter than the artwork, and if the text
+   needs more room (narrow screens) it grows upward into plain maroon that matches the art.
+   padding-bottom: 14% of the width ≈ the art's lower 66%, keeping text above the tallest
+   plant (~36% down the image). Width +4px with right anchoring hides a light 1px seam on
+   the artwork's left edge. */
+.site-footer {
+  background-color: #45101A; background-repeat: no-repeat; background-image: var(--footer-art);
+  background-position: right bottom; background-size: calc(100% + 4px) auto;
+  aspect-ratio: 2226 / 464;
+  padding: clamp(16px, 1.8vw, 40px) 0 14%;
+  color: var(--white);
+}
+/* Lockup: MSU logo | divider | lab text */
+.footer-title { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 28px); text-align: left; }
+.footer-title__logo { flex: none; }
+.footer-title__logo img { height: clamp(56px, 6.6vw, 112px); width: auto; }
+.footer-title__text { padding-left: clamp(14px, 1.6vw, 28px); border-left: 1px solid rgba(255, 255, 255, .3); }
+.footer-title__text > * { margin: 0; }
+@media (max-width: 720px) {   /* phones: stack logo over text so lines stay short and clear of the drone */
+  .footer-title { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-title__logo img { height: 52px; }
+  .footer-title__text { padding-left: 0; border-left: 0; }
+}
+.footer-title__text > .footer-title__lab { margin-bottom: 4px; font-family: var(--font-display); font-weight: 800; font-stretch: 112%;
+  font-size: clamp(1.375rem, 2vw, 2.25rem); line-height: 1.1; letter-spacing: .02em; }
+.footer-title__dept, .footer-title__univ { font-size: clamp(.8125rem, 1vw, 1rem); line-height: 1.45; }
+.footer-title__dept { color: var(--accent-200); }
+.footer-title__univ { font-weight: 600; }
+.footer-title__addr { font-style: normal; font-size: clamp(.75rem, .9vw, .9375rem); line-height: 1.45; color: var(--accent-300); }
+.footer-title__addr span { white-space: nowrap; }   /* on narrow screens, wrap only after "Building," */
 
 /* ---------- Placeholder marker ---------- */
 .todo { font-size: .75rem; color: #8A6D00; background: #FFF7D6; padding: 1px 6px; border-radius: 4px; }

@@ -1,16 +1,18 @@
 // Loads all site content. Lab members edit the YAML files in src/data and the
-// Markdown files in src/content — never this file.
+// Markdown files in src/content, never this file.
 import { load as parseYaml } from 'js-yaml';
 
 const yamlFiles = import.meta.glob('../data/*.yml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const loadYaml = (name: string): any[] => (parseYaml(yamlFiles[`../data/${name}.yml`]) as any[]) ?? [];
 
-export const teams = loadYaml('teams');
 export const researchAreas = loadYaml('research_areas');
-export const facilities = loadYaml('facilities');
 export const openings = loadYaml('openings').filter((o) => o.status === 'open');
 export const sponsors = loadYaml('sponsors');
 export const publications = loadYaml('publications').sort((a, b) => b.year - a.year);
+
+// Journal articles fetched from ORCID / Google Scholar by scripts/fetch-publications.mjs (npm run pubs).
+const autoFile = Object.values(import.meta.glob('../data/publications_auto.json', { eager: true, import: 'default' }))[0] as any;
+export const autoPublications: Record<string, any[]> = autoFile?.people ?? {};
 
 type MdModule = { frontmatter: Record<string, any>; Content: any; file: string; rawContent: () => string };
 const slugOf = (file: string) => file.split('/').pop()!.replace(/\.md$/, '');
@@ -37,7 +39,6 @@ export const news = collect(import.meta.glob('../content/news/*.md', { eager: tr
   .sort((a: any, b: any) => b.date - a.date) as any[];
 
 export const personBySlug = (slug: string) => people.find((p) => p.slug === slug);
-export const teamById = (id: string) => teams.find((t) => t.id === id);
 
 /** Prefix internal links with the site base path (needed for GitHub Pages project sites). */
 export const url = (path: string) => {
@@ -52,12 +53,15 @@ export const inlineMd = (s = '') =>
     .replace(/\*(.+?)\*/g, '<em>$1</em>');
 
 /** Drop inline "TODO: …" notes from YAML text so they don't show on the page. */
-export const clean = (s = '') => s.replace(/^TODO\s*[—-]\s*/, '').replace(/\s*TODO\b.*$/s, '').trim();
+export const clean = (s = '') => s.replace(/^TODO\s*[\u2014-]\s*/, '').replace(/\s*TODO\b.*$/s, '').trim();
 
 export const initials = (name = '') => {
   const parts = name.replace(/^Dr\.\s*/, '').split(' (')[0].trim().split(/\s+/);
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
 };
+
+/** Show an email as "name (at) domain" so scrapers can't harvest it. Accepts either form. */
+export const safeEmail = (e = '') => e.replace(/\s*@\s*/, ' (at) ');
 
 export const shortName = (name = '') => name.split(' (')[0];
 
@@ -68,17 +72,16 @@ export const fmtDate = (d: Date, long = false) =>
 export const boldAuthors = (pub: any) => {
   let a = pub.authors.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const tokens: [string, string][] = [];
-  for (const slug of pub.lab_authors ?? []) {
-    for (const n of personBySlug(slug)?.cite_names ?? []) {
-      const tok = `@@${tokens.length}@@`;
-      if (a.includes(n)) { a = a.split(n).join(tok); tokens.push([tok, n]); }
-    }
+  // pub.bold: names the fetch script matched to this person; cite_names: names set in each person's file.
+  // Longest first, so "Corser, J. K." is bolded whole rather than just its "Corser, J." part.
+  const names = [...new Set<string>([...(pub.bold ?? []), ...(pub.lab_authors ?? []).flatMap((slug: string) => personBySlug(slug)?.cite_names ?? [])])]
+    .sort((x, y) => y.length - x.length);
+  for (const n of names) {
+    const tok = `%%${tokens.length}%%`;
+    if (a.includes(n)) { a = a.split(n).join(tok); tokens.push([tok, n]); }
   }
   for (const [tok, n] of tokens) a = a.split(tok).join(`<strong>${n}</strong>`);
   return a;
 };
 
 export const pubLink = (pub: any) => (pub.doi ? `https://doi.org/${pub.doi}` : pub.url || '');
-
-export const citation = (pub: any) =>
-  `${pub.authors} (${pub.year}). ${pub.title}${/[?!.]$/.test(pub.title) ? '' : '.'} ${pub.venue}${pub.volume ? ' ' + pub.volume : ''}${pub.pages ? ':' + pub.pages : ''}.${pub.doi ? ' https://doi.org/' + pub.doi : ''}`;

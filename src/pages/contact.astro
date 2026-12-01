@@ -2,17 +2,113 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import { openings, clean, url } from '../lib/data';
+
+// Map pin for the lab's building. To move the pin, change lat/lon (decimal degrees).
+const place = { name: 'Hill Agriculture Science Building', lat: 33.454438, lon: -88.797313 }; // 46 Old Bully Blvd (plus code F633+Q3)
+const osmDirections = `https://www.openstreetmap.org/directions?route=%3B${place.lat}%2C${place.lon}#map=17/${place.lat}/${place.lon}`;
 ---
-<Base title="Contact" description="Contact the Bala Lab — address, email, and phone.">
+<Base title="Contact" description="Contact the Bala Lab: address, email, and phone.">
   <PageHero eyebrow="Contact" title="Get in touch" lede="Questions about our research, collaborations, or joining the lab are always welcome." />
+  <section class="section openings" id="openings">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Join the lab</div><h2>Open positions</h2></div>
+      {openings.length ? openings.map((o) => (
+        <article class:list={['card', 'opening', !o.flyer && 'opening--text']}>
+          {o.flyer && (
+            <a class="opening__flyer" href={url(o.flyer)} target="_blank" rel="noopener" title="Open the full flyer">
+              <img src={url(o.flyer)} alt={`Flyer: ${o.title}`} loading="lazy" />
+            </a>
+          )}
+          <div class="opening__body">
+            <span class="card__meta">{[o.level, o.start && `Starts ${o.start}`].filter(Boolean).join(' · ')}</span>
+            <h3>{o.title}</h3>
+            {clean(o.description) && <p>{clean(o.description)}</p>}
+            {o.apply && <p class="opening__apply">{o.apply}</p>}
+          </div>
+        </article>
+      )) : (
+        <div class="card opening opening--none">
+          <h3>No current openings</h3>
+          <p class="muted">Stay tuned! New positions will be posted here.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <div class="grid grid-3">
-        <a class="card" href="mailto:lad425@msstate.edu"><span class="card__icon"><Icon name="mail" /></span><span class="card__meta">Email</span><h3>lad425@msstate.edu</h3></a>
+        <div class="card"><span class="card__icon"><Icon name="mail" /></span><span class="card__meta">Email</span><h3>lad425 (at) msstate.edu</h3></div>
         <a class="card" href="tel:6623252598"><span class="card__icon"><Icon name="phone" /></span><span class="card__meta">Phone</span><h3>(662) 325-2598</h3></a>
-        <a class="card" href="https://www.google.com/maps/search/Hill+Agriculture+Building+Mississippi+State+University"><span class="card__icon"><Icon name="map-pin" /></span><span class="card__meta">Address</span>
-          <h3>Hill Agriculture Building</h3><p>32 Creelman Street<br />Mississippi State, MS 39762</p></a>
+        <a class="card" href="https://www.google.com/maps/search/Hill+Agriculture+Science+Building+Mississippi+State+University"><span class="card__icon"><Icon name="map-pin" /></span><span class="card__meta">Address</span>
+          <h3>Hill Agriculture Science Building</h3><p>46 Old Bully Blvd<br />Mississippi State, MS 39762</p></a>
+      </div>
+
+      <div class="map-block">
+        <div id="lab-map" class="map" role="region" aria-label={`Map showing ${place.name}`}
+          data-lat={place.lat} data-lon={place.lon} data-name={place.name} data-directions={osmDirections}></div>
+        <div class="map-foot">
+          <span class="muted">{place.name}, 46 Old Bully Blvd, Mississippi State, MS 39762</span>
+          <a class="btn btn--line" href={osmDirections} target="_blank" rel="noopener">Get directions <Icon name="arrow" /></a>
+        </div>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const el = document.getElementById('lab-map');
+  if (el) {
+    const { lat, lon, name, directions } = el.dataset;
+    const pos: [number, number] = [Number(lat), Number(lon)];
+    // Scroll-wheel zoom starts off so the page scrolls normally; clicking the map turns it on.
+    const map = L.map(el, { scrollWheelZoom: false }).setView(pos, 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      className: 'map-tiles', // greyscaled in CSS below; the pin and popup keep their colour
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    map.on('click', () => map.scrollWheelZoom.enable());
+    map.on('mouseout', () => map.scrollWheelZoom.disable());
+
+    const pin = L.divIcon({
+      className: 'map-pin',
+      html: '<svg viewBox="0 0 32 44" width="32" height="44" aria-hidden="true"><path d="M16 1C7.7 1 1 7.6 1 15.8 1 27 16 43 16 43s15-16 15-27.2C31 7.6 24.3 1 16 1z" fill="#5D1725" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15.5" r="5.5" fill="#fff"/></svg>',
+      iconSize: [32, 44], iconAnchor: [16, 43], popupAnchor: [0, -38],
+    });
+    const popup = document.createElement('div');
+    popup.className = 'map-popup';
+    const title = document.createElement('strong');
+    title.textContent = name ?? '';
+    const link = document.createElement('a');
+    link.href = directions ?? '#'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Directions';
+    popup.append(title, link);
+    L.marker(pos, { icon: pin, title: name, alt: name }).addTo(map).bindPopup(popup).openPopup();
+  }
+</script>
+
+<style>
+  .openings { padding-bottom: 0; }
+  .opening { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: clamp(20px, 4vw, 40px); align-items: start; }
+  .opening + .opening { margin-top: 20px; }
+  .opening--text, .opening--none { grid-template-columns: 1fr; }
+  .opening--none { text-align: center; padding-block: 36px; }
+  .opening--none h3 { margin: 0 0 6px; }
+  .opening--none p { margin: 0; }
+  .opening__flyer img { width: 100%; height: auto; border-radius: calc(var(--radius) - 4px); border: 1px solid var(--rule); }
+  .opening__body h3 { margin: 6px 0 10px; }
+  .opening__apply { font-weight: 600; }
+  @media (max-width: 760px) { .opening { grid-template-columns: 1fr; } }
+  .map-block { margin-top: clamp(40px, 5vw, 64px); }
+  .map { height: clamp(320px, 45vw, 460px); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: #f1f1f1; z-index: 0; }
+  .map-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px; }
+  .map :global(.map-tiles) { filter: grayscale(1) brightness(1.05); }
+  .map :global(.map-pin) { background: none; border: 0; }
+  .map :global(.map-popup) { display: grid; gap: 4px; font: 500 .9375rem/1.35 var(--font-sans); }
+  .map :global(.map-popup strong) { color: var(--ink); }
+  .map :global(.map-popup a) { color: var(--accent-600); text-decoration: underline; text-underline-offset: 2px; }
+</style>

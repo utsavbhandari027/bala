@@ -22,7 +22,7 @@ const team = (p.people ?? []).map(personBySlug).filter(Boolean);
           <div class="eyebrow">People</div>
           <div class="grid grid-3">
             {team.map((m: any) => (
-              <a class="card person" href={url(`/people/${m.slug}/`)}><Avatar person={m} size={72} /><h3>{shortName(m.name)}</h3><p>{(m.role ?? 'Lab member').split(' — ')[0]}</p></a>
+              <a class="card person" href={url(`/people/${m.slug}/`)}><Avatar person={m} size={72} /><h3>{shortName(m.name)}</h3><p>{(m.role ?? 'Lab member').split(', ')[0]}</p></a>
             ))}
           </div>
         </div>

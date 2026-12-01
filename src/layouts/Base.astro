@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import { url } from '../lib/data';
 interface Props { title?: string; description?: string }
 const { title, description = 'The Bala Lab at Mississippi State University studies herbicide science, precision agriculture, remote sensing, and application technology for weed management.' } = Astro.props;
-const fullTitle = title ? `${title} — Bala Lab` : 'Bala Lab | Weed Science at Mississippi State University';
+const fullTitle = title ? `${title} | Bala Lab` : 'Bala Lab | Weed Science at Mississippi State University';
 ---
 <!doctype html>
 <html lang="en">

@@ -2,15 +2,15 @@
 name: Utsav Bhandari
 slug: utsav-bhandari
 role: PhD Student
-team: digital                 # pi | lab | field | digital | application | intern | alumni
-category: student            # pi | associate | student | intern | undergrad-intern
+team: digital                 # pi | lab | field | digital | application | alumni
+category: student            # pi | associate | student | visiting
 order: 10
 is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/utsav-bhandari.jpg
-email: ub63@msstate.edu
+email: "ub63 (at) msstate.edu"
 start_year: 2026
-program: "PhD, Weed Science — Agricultural Science and Plant Protection"
+program: "PhD in Weed Science, Agricultural Science and Plant Protection"
 # Chips under the research paragraph; leave any of them empty to hide it.
 hometown: "Butwal, Nepal"
 location: "Starkville, MS, USA"
@@ -56,9 +56,9 @@ first_author_articles:
     volume: "9"
     doi: "10.1016/j.heliyon.2023.e13744"
 awards:
-  - "1st Place, Student Research Poster Competition — ISASH Conference (2025)"
-  - "Ambassador Ardeshir Zahedi International Endowment Scholarship — Utah State University (2025–2026)"
-  - "William C. Claypool Scholarship — Utah State University (2025–2026)"
+  - "1st Place, Student Research Poster Competition, ISASH Conference (2025)"
+  - "Ambassador Ardeshir Zahedi International Endowment Scholarship, Utah State University (2025–2026)"
+  - "William C. Claypool Scholarship, Utah State University (2025–2026)"
 # alumni only:
 graduated: ""
 thesis_title: ""

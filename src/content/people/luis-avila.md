@@ -8,9 +8,9 @@ order: 1
 is_lead: true
 status: current
 photo: /img/people/luis-avila.jpg
-email: lad425@msstate.edu
+email: "lad425 (at) msstate.edu"
 phone: "662-325-2598"
-office: Hill Agriculture Building
+office: Hill Agriculture Science Building
 department: Agricultural Science and Plant Protection, Mississippi State University
 cite_names: ["Antonio De Avila, L.", "Antonio de Avila, L.", "De Avila, L. A.", "De Avila, L.", "Avila, L. A.", "Avila, L."]
 links:

@@ -1,15 +1,15 @@
 ---
-name: Vitoria Alves
-slug: Vitoria
-role: lab
-team: lab                 # pi | lab | field | digital | application | intern | alumni
-category: intern            # pi | associate | student | intern | undergrad-intern
-order: 32
+name: Leonid Carlos Moises
+slug: leonid-moises
+role: Intern
+team: field                 # pi | lab | field | digital | application | alumni
+category: visiting            # pi | associate | student | visiting
+order: 31
 is_lead: false
 status: current          # current | alumni | draft
-photo: ""                # e.g. /img/people/victoria-todo.webp — square, ≥600px. Empty = initials tile
-email: ""                # TODO@msstate.edu
-start_year: ""           # TODO
+photo: /img/people/leonid-moises.jpg   #; square, ≥600px. Empty = initials tile
+email: ""
+start_year: ""
 program: ""
 # Chips under the research paragraph; leave any of them empty to hide it.
 hometown: ""             # 🏠 e.g. "Butwal, Nepal"

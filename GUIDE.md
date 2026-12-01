@@ -13,7 +13,7 @@ Lab_website/
 ├── src/
 │   ├── components/         Reusable visual pieces: header, footer, cards, hero
 │   ├── content/            Markdown content: people, projects, news
-│   ├── data/               YAML content: teams, publications, facilities, etc.
+│   ├── data/               YAML content: publications, research areas, openings, sponsors
 │   ├── layouts/             Shared page shell and HTML metadata
 │   ├── lib/                 Content loading, sorting, filtering, and URL helpers
 │   ├── pages/               Website routes and page-specific layout/content
@@ -29,7 +29,6 @@ Lab_website/
 - `.astro/`: generated Astro files.
 - `dist/`: generated production output.
 - `node_modules/`: installed dependencies.
-- `_archive_design_v1/`: archived older design. It does not control the current website.
 - `.git/`: Git history and repository metadata.
 
 ## 2. Edit Content Without Editing Code
@@ -44,12 +43,15 @@ Edit or add files in [src/content/people/](src/content/people/).
 - Copy [src/content/people/_template.md](src/content/people/_template.md) for a new person.
 - The filename becomes the default URL slug. For example, `jon-corser.md` becomes `/people/jon-corser/`.
 - Set `status: alumni` to move a person out of the current team lists and into Alumni.
-- Set `category: undergrad-intern` to list a person under Undergraduate Interns, which shows only their name and a small round photo.
+- `category` sets the group on the People page: `associate` (Research Associates), `student` (PhD Students, or MS Students when `role` starts with "MS"), or `visiting` (Visiting Scholars).
+- Set `status: draft` to hide a person everywhere without deleting their file.
 - Keep incomplete profiles in `src/content/people/_drafts/`; files in that folder stay out of public listings and detail pages until they are complete.
 - Set `order` to control ordering within lists.
 - Set `photo` to an image path such as `/img/people/jon-corser.webp`.
 - The Markdown body is a one-paragraph summary of the person's research, shown under "Research Interests" on their profile.
-- `hometown`, `location`, and `position` appear as small chips under that paragraph.
+- `hometown`, `location`, and `position` appear as small chips under that paragraph. A country flag is added automatically after the country in `hometown` and `location`, so end them with the country name (e.g. `"Itu, Brazil"`).
+- Write `email` as `netid (at) msstate.edu`, never with `@`, so the address can't be harvested by scrapers.
+- Add `links.orcid` and the person's 5 most recent journal articles (10 for the PI) appear on their profile automatically (see "Journal articles" in README.md). Without an ORCID iD, no Journal Articles section is shown. Articles come from what the person lists on their ORCID record.
 - `timeline` lists education and positions, newest first, and is shown beside the paragraph.
 - `first_author_articles` lists journal articles where the person is first author, shown under "Selected first-author articles".
 - Entries under `links:` (website, LinkedIn, GitHub, Google Scholar, ORCID, ResearchGate, CV) appear as round icons under the person's name; empty ones are hidden.
@@ -66,7 +68,7 @@ category: student
 order: 10
 status: current
 photo: /img/people/person.webp
-email: person@msstate.edu
+email: "person (at) msstate.edu"   # never write @; the site shows it as written
 program: PhD, Weed Science
 cite_names: [Lastname, Firstname]
 ```
@@ -156,27 +158,16 @@ Each entry controls a research area card, description, icon, image, and research
 
 Keep each `id` unique because it is used for anchors such as `/research/#application-technology`.
 
-### Teams
-
-Edit [src/data/teams.yml](src/data/teams.yml).
-
-Team IDs connect people and projects to a team. Do not change an existing `id` unless you also update the `team` fields in people and projects.
-
 ### Open positions
 
 Edit [src/data/openings.yml](src/data/openings.yml).
 
 - `status: open` displays a position.
 - `status: closed` hides it automatically.
-- Edit title, level, team, start term, description, requirements, and application instructions here.
+- Edit title, level, start term, description, and application instructions here.
+- `flyer: /img/openings/<file>.png` shows a flyer image beside the text (put the file in `public/img/openings/`).
 
-Openings appear on `/opportunities/`.
-
-### Facilities
-
-Edit [src/data/facilities.yml](src/data/facilities.yml).
-
-Facilities appear on `/facilities/`.
+Openings appear at the top of the Contact page (`/contact/`). With none open, it shows "No current openings".
 
 ### Sponsors and donors
 
@@ -254,7 +245,8 @@ The individual page files choose the text passed into `PageHero`, for example:
 - [src/pages/people/index.astro](src/pages/people/index.astro)
 - [src/pages/publications.astro](src/pages/publications.astro)
 - [src/pages/news/index.astro](src/pages/news/index.astro)
-- [src/pages/opportunities.astro](src/pages/opportunities.astro)
+- [src/pages/contact.astro](src/pages/contact.astro)
+- [src/pages/acknowledgments.astro](src/pages/acknowledgments.astro)
 
 ### Shared page shell and metadata
 
@@ -305,12 +297,9 @@ This stylesheet also contains the responsive rules for desktop, tablet, and mobi
 | Publications `/publications/` | [src/pages/publications.astro](src/pages/publications.astro) + `publications.yml` |
 | News `/news/` | `src/pages/news/index.astro` + news Markdown |
 | News detail | `src/pages/news/[slug].astro` + news Markdown |
-| Opportunities `/opportunities/` | [src/pages/opportunities.astro](src/pages/opportunities.astro) + `openings.yml` |
-| Facilities `/facilities/` | [src/pages/facilities.astro](src/pages/facilities.astro) + `facilities.yml` |
-| Contact `/contact/` | [src/pages/contact.astro](src/pages/contact.astro) |
-| Acknowledgments | [src/pages/acknowledgments.astro](src/pages/acknowledgments.astro) |
+| Contact `/contact/` | [src/pages/contact.astro](src/pages/contact.astro) + `openings.yml` (open positions) |
+| Acknowledgments `/acknowledgments/` | [src/pages/acknowledgments.astro](src/pages/acknowledgments.astro) + `sponsors.yml` |
 | 404 page | [src/pages/404.astro](src/pages/404.astro) |
-| Search data | [src/pages/search.json.ts](src/pages/search.json.ts) |
 
 ## 6. How Content Becomes a Page
 
@@ -332,27 +321,27 @@ Normally you should edit Markdown/YAML content rather than editing `src/lib/data
 
 From the project root:
 
+Requires Node.js 22.12 or newer (`node -v`). Do not use `sudo` with npm.
+
 ```bash
-export PATH="$HOME/.local/node/bin:$PATH"
-npm install
+npm install      # first time only, or after package.json changes
 npm run dev
 ```
 
-Open http://127.0.0.1:4321.
+Open http://localhost:4321/bala/.
 
-The browser updates automatically when you save a file. Stop the server with `Ctrl+C`.
+The browser updates automatically when you save a file. The dev server runs in the background:
+stop it with `npx astro dev stop`, check it with `npx astro dev status`, and see its output with `npx astro dev logs`.
 
 ### Check a production build
 
 ```bash
-export PATH="$HOME/.local/node/bin:$PATH"
 npm run build
 ```
 
 To preview the generated production site:
 
 ```bash
-export PATH="$HOME/.local/node/bin:$PATH"
 npm run preview
 ```
 

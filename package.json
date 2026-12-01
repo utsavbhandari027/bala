@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "pubs": "node scripts/fetch-publications.mjs"
   },
   "dependencies": {
     "astro": "^7.3.5",
-    "js-yaml": "^5.4.2"
+    "flag-icons": "^7.6.0",
+    "js-yaml": "^5.4.2",
+    "leaflet": "^1.9.4"
   }
 }

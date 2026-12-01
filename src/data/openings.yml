@@ -1,19 +1,24 @@
-# status: open | closed  (closed positions are hidden automatically)
-- title: PhD Assistantship — Digital Weed Management
+# Open positions, shown at the top of the Contact page.
+# status: open | closed  (closed positions are hidden; with none open, Contact shows "No current openings")
+# flyer: optional image, e.g. /img/openings/phd-2027.png (put the file in public/img/openings/)
+# description / apply: text shown beside the flyer
+- title: "PhD Assistantship: Digital Weed Management"
   level: PhD
   team: digital
   status: closed
+  flyer: ""
   start: "Fall 2027"
   description: >-
     Research on UAV-based weed detection and site-specific herbicide application in Mid-South row crops.
   requirements:
     - MS in agronomy, weed science, agricultural engineering, or a related field
-  apply: "Email CV, transcripts, and a one-page research statement to lad425@msstate.edu"
-- title: MS Assistantship — Field Weed Management
+  apply: "Email CV, transcripts, and a one-page research statement to lad425 (at) msstate.edu"
+- title: "MS Assistantship: Field Weed Management"
   level: MS
   team: field
   status: closed
+  flyer: ""
   start: "Spring 2027"
   description: Field efficacy and crop-safety trials.
   requirements: []
-  apply: "Email CV, transcripts, and a one-page research statement to lad425@msstate.edu"
+  apply: "Email CV, transcripts, and a one-page research statement to lad425 (at) msstate.edu"

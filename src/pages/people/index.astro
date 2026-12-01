@@ -3,26 +3,33 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Avatar from '../../components/Avatar.astro';
 import Icon from '../../components/Icon.astro';
-import { currentPeople, alumni, teams, url, shortName, clean } from '../../lib/data';
+import { currentPeople, alumni, url, shortName, safeEmail } from '../../lib/data';
 
 const pi = currentPeople.find((p) => p.category === 'pi');
 const { Content: PiBio } = pi;
-const role = (p: any) => p.role.split(' — ')[0];
-const byLead = (a: any, b: any) => Number(!!b.is_lead) - Number(!!a.is_lead) || a.order - b.order;
-const groups = [
-  ...teams.map((t) => ({ id: t.id, eyebrow: 'Team', title: t.name, intro: clean(t.summary), members: currentPeople.filter((p) => p.team === t.id).sort(byLead) })),
-  { id: 'interns', eyebrow: 'Students', title: 'Interns', intro: '', members: currentPeople.filter((p) => p.category === 'intern') },
-  { id: 'undergrad-interns', eyebrow: 'Students', title: 'Undergraduate Interns', intro: '', compact: true, members: currentPeople.filter((p) => p.category === 'undergrad-intern') },
-  { id: 'alumni', eyebrow: 'Former members', title: 'Alumni', intro: '', members: alumni },
-].filter((g) => g.members.length);
+const byName = (a: any, b: any) => shortName(a.name).localeCompare(shortName(b.name));
+const classificationLabels: Record<string, string> = {
+  associate: 'Research Associates', student: 'PhD Students', ms: 'MS Students',
+  visiting: 'Visiting Scholars',
+};
+const currentGroups = [
+  { id: 'research-associates', category: 'associate' },
+  { id: 'phd-students', category: 'student', filter: (p: any) => !p.role.startsWith('MS') },
+  { id: 'ms-students', category: 'ms', filter: (p: any) => p.role.startsWith('MS') },
+  { id: 'visiting-scholars', category: 'visiting' },
+].map((g) => ({
+  ...g, title: classificationLabels[g.category],
+  members: currentPeople.filter((p) => p.category === (g.category === 'ms' ? 'student' : g.category) && (!g.filter || g.filter(p))).sort(byName),
+})).filter((g) => g.members.length);
+const alumniMembers = alumni.sort(byName);
 ---
-<Base title="People" description="Faculty, research associates, graduate students, interns, and alumni of the Bala Lab at Mississippi State University.">
-  <PageHero eyebrow="People" title="The people behind the research" lede="Research associates, graduate students, and interns working across four teams." />
+<Base title="People" description="Faculty, research associates, graduate students, visiting scholars, and alumni of the Bala Lab at Mississippi State University.">
+  <PageHero eyebrow="Members" title="The people behind the research" lede="Researchers advancing weed science and management techniques" />
 
   <section class="section">
     <div class="wrap">
       <div class="pi">
-        <Avatar person={pi} size={200} />
+        <div class="pi__avatar"><Avatar person={pi} size={200} /></div>
         <div>
           <span class="pill">Principal investigator</span>
           <h2>{pi.name}</h2>
@@ -30,46 +37,58 @@ const groups = [
           <div class="prose"><PiBio /></div>
           <div class="btn-row" style="margin-top:28px">
             <a class="btn btn--line" href={url(`/people/${pi.slug}/`)}>Full profile <Icon name="arrow" /></a>
-            <a class="link" href={`mailto:${pi.email}`}>{pi.email}</a>
+            <span class="muted">{safeEmail(pi.email)}</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  {groups.map((g, i) => (
-    <section class:list={['section', i % 2 === 0 && 'bg-stone']} id={g.id}>
-      <div class="wrap">
-        <div class="head"><div class="eyebrow">{g.eyebrow}</div><h2>{g.title}</h2>{g.intro && <p>{g.intro}</p>}</div>
-        {g.compact ? (
-          <ul class="compact">
-            {g.members.map((p) => (
-              <li><Avatar person={p} size={56} /><span>{shortName(p.name)}</span></li>
-            ))}
-          </ul>
-        ) : (
+  <section class="section bg-stone" id="current-members">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Bala Lab</div><h2>Current Members</h2></div>
+      {currentGroups.map((g) => (
+        <div class="member-group" id={g.id}>
+          <div class="member-group__head"><h3>{g.title}</h3></div>
           <div class="grid grid-4">
             {g.members.map((p) => (
               <a class="card person" href={url(`/people/${p.slug}/`)}>
-                <Avatar person={p} size={88} />
+                <Avatar person={p} size={112} />
                 <h3>{shortName(p.name)}</h3>
-                <p>{role(p)}</p>
-                {p.is_lead && p.team !== 'pi' && <span class="pill">Team lead</span>}
               </a>
             ))}
           </div>
-        )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {alumniMembers.length > 0 && (
+    <section class="section" id="alumni-members">
+      <div class="wrap">
+        <div class="head"><div class="eyebrow">Bala Lab</div><h2>Alumni Members</h2></div>
+        <div class="grid grid-4">
+          {alumniMembers.map((p) => (
+            <a class="card person person--alumni" href={url(`/people/${p.slug}/`)}>
+              <Avatar person={p} size={112} />
+              <h3>{shortName(p.name)}</h3>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
-  ))}
+  )}
 </Base>
 
 <style>
   .pi { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .pi__avatar { width: 280px; aspect-ratio: 4 / 5; padding: 16px; box-sizing: border-box; background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .pi__avatar :global(.avatar) { width: 100%; height: 100%; border-radius: 0; }
   .pi h2 { margin: 16px 0 6px; }
   .pi__role { color: var(--accent-600); font-weight: 600; margin-bottom: 20px; }
   .pi .btn-row { align-items: center; gap: 24px; }
-  .compact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px 36px; }
-  .compact li { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 112px; text-align: center; font-weight: 600; font-size: .9375rem; }
+  .member-group + .member-group { margin-top: 56px; }
+  .member-group__head { margin-bottom: 20px; }
+  .member-group__head h3 { margin: 0; font-size: 1.25rem; }
   @media (max-width: 760px) { .pi { grid-template-columns: 1fr; } }
 </style>

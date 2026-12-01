@@ -2,15 +2,15 @@
 name: Alejandra Díaz-Riaño
 slug: alejandra-diaz-riano
 role: PhD Student
-team: lab                 # pi | lab | field | digital | application | intern | alumni
-category: intern            # pi | associate | student | intern | undergrad-intern
+team: lab                 # pi | lab | field | digital | application | alumni
+category: student            # pi | associate | student | visiting
 order: 11
 is_lead: false
-status: current          # current | alumni | draft
-photo: ""                # e.g. /img/people/alejandra-diaz-riano.webp — square, ≥600px. Empty = initials tile
-email: ""                # TODO@msstate.edu
-start_year: ""           # TODO
-program: "PhD, Weed Science — Agricultural Science and Plant Protection"
+status: alumni           # current | alumni | draft
+photo: ""                # e.g. /img/people/alejandra-diaz-riano.webp; square, ≥600px. Empty = initials tile
+email: ""
+start_year: ""
+program: "PhD in Weed Science, Agricultural Science and Plant Protection"
 # Chips under the research paragraph; leave any of them empty to hide it.
 hometown: ""             # 🏠 e.g. "Butwal, Nepal"
 location: ""             # 📍 e.g. "Starkville, MS, USA"

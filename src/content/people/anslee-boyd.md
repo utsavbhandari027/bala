@@ -2,15 +2,15 @@
 name: Anslee Boyd
 slug: anslee-boyd
 role: MS Student
-team: field                 # pi | lab | field | digital | application | intern | alumni
-category: student            # pi | associate | student | intern | undergrad-intern
-order: 21
+team: field                 # pi | lab | field | digital | application | alumni
+category: student            # pi | associate | student | visiting
+order: 20
 is_lead: false
 status: current          # current | alumni | draft
-photo: ""                # e.g. /img/people/anslee-boyd.webp — square, ≥600px. Empty = initials tile
-email: ""                # TODO@msstate.edu
-start_year: ""           # TODO
-program: "MS, Weed Science — Agricultural Science and Plant Protection"
+photo: ""                # e.g. /img/people/anslee-boyd.webp; square, ≥600px. Empty = initials tile
+email: ""
+start_year: ""
+program: "MS in Weed Science, Agricultural Science and Plant Protection"
 # Chips under the research paragraph; leave any of them empty to hide it.
 hometown: ""             # 🏠 e.g. "Butwal, Nepal"
 location: ""             # 📍 e.g. "Starkville, MS, USA"

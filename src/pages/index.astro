@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import FieldArt from '../components/FieldArt.astro';
 import Icon from '../components/Icon.astro';
 import PubItem from '../components/PubItem.astro';
 import { researchAreas, currentPeople, publications, url } from '../lib/data';
@@ -14,7 +13,7 @@ const recent = [...publications].sort((a, b) => Number(!!b.featured) - Number(!!
     <div class="wrap hero__inner">
       <div class="eyebrow rise">Weed Science · Mississippi State University</div>
       <h1 class="rise-2">Science-driven<br />weed management<br /><span>for modern farms</span></h1>
-      <p class="hero__lede rise-3">We study how herbicides work, where weeds grow, and how to control them precisely — combining herbicide physiology, remote sensing, and application technology.</p>
+      <p class="hero__lede rise-3">We study how herbicides work, where weeds grow, and how to control them precisely, combining herbicide physiology, remote sensing, and application technology.</p>
       <div class="btn-row rise-3">
         <a class="btn" href={url('/research/')}>Explore research <Icon name="arrow" /></a>
         <a class="btn btn--ghost" href={url('/people/')}>Meet the team</a>
@@ -74,19 +73,6 @@ const recent = [...publications].sort((a, b) => Number(!!b.featured) - Number(!!
     </div>
   </section>
 
-  <!-- Join -->
-  <section class="section on-dark cta">
-    <FieldArt />
-    <div class="wrap" style="position:relative">
-      <div class="eyebrow">Join the lab</div>
-      <h2>Grow with us</h2>
-      <p>We recruit MS and PhD students in weed science, application technology, and digital agriculture, and summer interns each year.</p>
-      <div class="btn-row">
-        <a class="btn" href={url('/opportunities/')}>Open positions <Icon name="arrow" /></a>
-        <a class="btn btn--ghost" href={url('/contact/')}>Get in touch</a>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>

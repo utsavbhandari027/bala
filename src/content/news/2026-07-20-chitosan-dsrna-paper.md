@@ -1,5 +1,5 @@
 ---
-title: Chitosan nanoparticles for dsRNA delivery — new paper in Colloids and Surfaces A
+title: "Chitosan nanoparticles for dsRNA delivery: new paper in Colloids and Surfaces A"
 category: publication
 image: ""
 people: [rubens-polito, luis-avila]

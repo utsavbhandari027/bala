@@ -1,0 +1,91 @@
+{
+  "generated": "2026-12-01",
+  "limit": {
+    "pi": 10,
+    "member": 5
+  },
+  "people": {
+    "geovana-marzochi": [],
+    "junior-borkowski": [
+      {
+        "year": 2026,
+        "title": "EasySpectra: An Integrated Open-Access Platform for Spectral Image Analysis",
+        "authors": "Souza, M. F., Almeida, É. V., Borkowski, J., Basílio, F. P., Braz, G. B. P., Reginaldo, L. T. R. T., Carmo, E. L., Lins, H. A.",
+        "venue": "AgriEngineering",
+        "volume": "8(6)",
+        "doi": "10.3390/agriengineering8060224",
+        "bold": [
+          "Borkowski, J."
+        ]
+      },
+      {
+        "year": 2024,
+        "title": "Excess copper promotes an increase in the concentration of metabolites in Tridax procumbens L.",
+        "authors": "Chitolina, S. F., Dartora, N., Pelegrin, C. M. G., Santos, M. V., Cassol, F., Friedrich, T. L., Veiga, J. D., Borkowski, J., Vieira, I. A. M.",
+        "venue": "Environmental Science and Pollution Research",
+        "volume": "31(39)",
+        "doi": "10.1007/s11356-024-34688-7",
+        "bold": [
+          "Borkowski, J."
+        ]
+      }
+    ],
+    "vitoria-alves": [
+      {
+        "year": 2026,
+        "title": "Selectivity, Efficiency, and Costs of Herbicides in the Control of Volunteer Cotton in Soybean",
+        "authors": "Theodoro, C. M., Lima, S. F., Moreira, S. C. S., Alves, V. C. D., Contardi, L. M., Vendruscolo, E. P., Nunes, R. C. B., Cordeiro, M. A. S., Nogueira, A. R. F., Lacerda, E. R., Lima, A. P. L.",
+        "venue": "International Journal of Agronomy",
+        "volume": "2026(1)",
+        "doi": "10.1155/ioa/4896850",
+        "bold": [
+          "Alves, V. C. D."
+        ]
+      },
+      {
+        "year": 2026,
+        "title": "The synergy between zinc and vitamins promotes corn growth and yield",
+        "authors": "Serafim, G. M., Vendruscolo, E. P., Lima, S. F., Alves, V. C. D., Bortolheiro, F. P. A. P., Nogueira, A. R. F., Martins, M. B., Seron, C. C., Lacerda, E. R., Campos, L. F. C.",
+        "venue": "Agrosystems Geosciences & Environment",
+        "volume": "9(1)",
+        "doi": "10.1002/agg2.70335",
+        "bold": [
+          "Alves, V. C. D."
+        ]
+      },
+      {
+        "year": 2025,
+        "title": "Silicon and phytohormone-based biostimulant applied to eucalyptus seedlings under water stress conditions",
+        "authors": "Silva, L. F., Lima, A. P. L., Lima, S. F., Flach, L., Blini, L. P., Alves, V. C. D., Costa, G. S., Vendruscolo, E. P.",
+        "venue": "Brazilian Journal of Biology",
+        "volume": "85",
+        "doi": "10.1590/1519-6984.298015",
+        "bold": [
+          "Alves, V. C. D."
+        ]
+      },
+      {
+        "year": 2025,
+        "title": "Vitamin application affects gas exchange, growth, and yield of soybean plants",
+        "authors": "Alves, V. C. D., Vendruscolo, E. P., Lima, S. F., Ferreira, L. M., Ribeiro, B. L. Q., Menezes, I. E. M., Nunes, R. C. B.",
+        "venue": "Brazilian Journal of Biology",
+        "volume": "85",
+        "doi": "10.1590/1519-6984.290401",
+        "bold": [
+          "Alves, V. C. D."
+        ]
+      },
+      {
+        "year": 2024,
+        "title": "Influência da posição da gema no colmo de Saccharum officinarum no crescimento inicial de brotações",
+        "authors": "Dias, C. F., Lima, S. F., Alves, V. C. D., Oliveira, J. J., Castro, T. R., Vendruscolo, E. P.",
+        "venue": "Revista de Agricultura Neotropical",
+        "volume": "11(1)",
+        "doi": "10.32404/rean.v11i1.7701",
+        "bold": [
+          "Alves, V. C. D."
+        ]
+      }
+    ]
+  }
+}

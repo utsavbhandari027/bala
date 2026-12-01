@@ -2,15 +2,15 @@
 name: Firstname Lastname
 slug: firstname-lastname
 role: PhD Student
-team: lab                 # pi | lab | field | digital | application | intern | alumni
-category: student            # pi | associate | student | intern | undergrad-intern
-order: 10
+team: lab                 # pi | lab | field | digital | application | alumni
+category: student            # pi | associate | student | visiting
+order: 10                    # associate 1-3, PhD 10-19, MS 20-29, visiting scholars 30-39
 is_lead: false
 status: current          # current | alumni | draft
-photo: ""                # e.g. /img/people/firstname-lastname.jpg — square, ≥600px. Empty = initials tile
-email: ""
+photo: ""                # e.g. /img/people/firstname-lastname.jpg; square, ≥600px. Empty = initials tile
+email: ""                # write as "netid (at) msstate.edu", never with @
 start_year: ""
-program: "PhD, Weed Science — Agricultural Science and Plant Protection"
+program: "PhD in Weed Science, Agricultural Science and Plant Protection"
 # Chips under the research paragraph; leave any of them empty to hide it.
 hometown: ""             # 🏠 e.g. "Butwal, Nepal"
 location: ""             # 📍 e.g. "Starkville, MS, USA"

@@ -1,4 +1,10 @@
 node_modules/
 dist/
 .astro/
+
+# macOS metadata
 .DS_Store
+._*
+
+# Raw member submissions (CVs, bios) contain private info: keep outside the repo
+Lab_infos/

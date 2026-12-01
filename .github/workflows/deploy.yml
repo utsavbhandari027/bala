@@ -1,10 +1,13 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Builds the site and publishes it to GitHub Pages on every push to main, and once a month
+# (1st of the month) so members' journal articles are re-fetched from ORCID.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 7 1 * *'   # 07:00 UTC on the 1st of every month
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Refresh journal articles. If a source is down, the committed
+      # src/data/publications_auto.json is used, so the deploy still succeeds.
+      - run: npm run pubs
+        continue-on-error: true
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
