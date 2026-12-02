@@ -256,3 +256,7 @@ input[type="search"]:focus { outline: none; border-color: var(--maroon); box-sha
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .on-dark :focus-visible { outline-color: var(--white); }
+
+/* Temporary "under development" notice (remove when the site goes live) */
+.dev-banner { background: var(--gold); color: var(--deep); text-align: center; font-size: 14px; line-height: 1.4; padding: 8px var(--gutter); }
+.dev-banner strong { font-weight: 700; }
