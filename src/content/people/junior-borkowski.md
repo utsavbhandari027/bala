@@ -5,7 +5,6 @@ role: MS Student
 team: field                 # pi | lab | field | digital | application | alumni
 category: student            # pi | associate | student | visiting
 order: 22
-is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/junior-borkowski.jpg                # square, ≥600px. Empty = initials tile
 email: "jeb1069 (at) msstate.edu"
@@ -45,7 +44,6 @@ awards:
   - "Honorable Mention, Oral Presentation, Scientific Initiation Conference, Brazil (2021, 2022)"
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 Junior Borkowski's research focuses on developing integrated weed management strategies to improve the sustainability and effectiveness of weed control in agronomic cropping systems. His current research investigates the use of winter cover crops in combination with fall-applied residual herbicides to manage Italian ryegrass (*Lolium perenne* ssp. *multiflorum*) in corn. His work aims to understand how cover crop species and herbicide programs interact to suppress weed populations and reduce weed seed production and biomass. He is particularly interested in exploring alternative and complementary weed management approaches that reduce reliance on post-emergence herbicides and help address the challenges associated with herbicide resistance. In the future, he aims to contribute to the development of practical and sustainable weed management technologies through research and innovation, with a focus on improving crop production systems and providing effective solutions to challenges faced by farmers.

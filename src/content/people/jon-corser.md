@@ -5,7 +5,6 @@ role: PhD Student
 team: lab                 # pi | lab | field | digital | application | alumni
 category: student            # pi | associate | student | visiting
 order: 12
-is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/jon-corser.jpg                # square, ≥600px. Empty = initials tile
 email: "jkc465 (at) msstate.edu"
@@ -53,7 +52,6 @@ memberships:
   - "Weed Science Society of America"
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 Jon's research focuses on developing RNAi for the control of agriculturally significant weed species. He is currently conducting exploratory research on the model organism *Arabidopsis* and plans to adapt the technology for use against Palmer amaranth and Italian ryegrass. Following graduation, his goal is to stay within the field of science and continue pushing his comprehension of molecular biology, plant breeding, and genetics.

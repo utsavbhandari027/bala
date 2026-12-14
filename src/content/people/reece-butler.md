@@ -1,11 +1,10 @@
 ---
 name: Reece Butler
 slug: reece-butler
-role: Research Associate, Field Team Lead
+role: Research Associate II, Field Team Lead
 team: field                 # pi | lab | field | digital | application | alumni
 category: associate            # pi | associate | student | visiting
 order: 2
-is_lead: true
 status: current          # current | alumni | draft
 photo: ""                # e.g. /img/people/reece-butler.webp; square, ≥600px. Empty = initials tile
 email: ""
@@ -41,7 +40,6 @@ first_author_articles: []
 awards: []
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 <!-- Research interests: one paragraph (100–150 words) on the research questions, crop/weed systems, and methods. Shown under "Research Interests". -->

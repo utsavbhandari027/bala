@@ -1,23 +1,11 @@
 ---
 title: ""
-status: active # active | completed
-teams: [] # team IDs from src/data/teams.yml
-areas: [] # research-area IDs from src/data/research_areas.yml
+status: active # active | upcoming | completed (sets the order of the list)
+areas: [] # research-area ids from src/data/research_areas.yml; the first one decides where it is listed
 people: [] # person slugs from src/content/people/
-funding: ""
 start: 2026
 end: "" # leave empty for ongoing work
-image: "" # /img/projects/example.webp
-summary: ""
 ---
-<!--
-Write a clear project overview here. Suggested structure:
 
-## Objectives
-
-## Approach
-
-## Outputs
-
-Use links for publications, datasets, protocols, or project partners.
--->
+<!-- Only the title is shown on the site, in the project list of the first research area in `areas:`.
+     The project is also listed on the profile of each person in `people:`. -->

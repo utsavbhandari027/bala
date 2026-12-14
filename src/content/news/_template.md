@@ -1,7 +1,6 @@
 ---
 title: ""
 category: outreach # award | publication | conference | field-day | outreach | new-member
-image: "" # /img/news/example.webp
 people: [] # person slugs, for example: [firstname-lastname]
 summary: ""
 ---

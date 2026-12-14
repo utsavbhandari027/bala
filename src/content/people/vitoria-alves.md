@@ -5,7 +5,6 @@ role: Visiting PhD Student
 team: lab                 # pi | lab | field | digital | application | alumni
 category: visiting            # pi | associate | student | visiting
 order: 33
-is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/vitoria-alves.jpg                # square, ≥600px. Empty = initials tile
 email: "vcd37 (at) msstate.edu"
@@ -62,7 +61,6 @@ first_author_articles:
 awards: []
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 Vitória's research addresses a vital challenge in modern agriculture: balancing effective weed control with long-term soil biological health. Her work investigates the interactive effects of conservation management practices, ranging from conventional systems to regenerative no-till, cover crop mixtures, and organic residue inputs, and herbicide applications on soil enzyme activity and microbial function. By evaluating key biological indicators, including microbial metabolic efficiency (qCO₂), carbon mineralization (C-CO₂), β-glucosidase, acid phosphatase, and arylsulfatase, her research deciphers the underlying mechanisms regulating chemical dissipation and microbial stress across varying management complexities. Crucially, this work delivers high agronomic value by uncovering how conservation systems alter herbicide environmental fate, providing essential data to predict herbicide carryover risks and refine safe plant-back intervals for subsequent crops. Looking ahead, her goal is to bridge weed science with environmental sustainability, providing actionable insights that optimize chemical stewardship, minimize rotational crop injury, and safeguard long-term soil resilience and organic matter health.

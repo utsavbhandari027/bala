@@ -5,7 +5,6 @@ role: MS Student
 team: field                 # pi | lab | field | digital | application | alumni
 category: student            # pi | associate | student | visiting
 order: 20
-is_lead: false
 status: current          # current | alumni | draft
 photo: ""                # e.g. /img/people/anslee-boyd.webp; square, ≥600px. Empty = initials tile
 email: ""
@@ -41,7 +40,6 @@ first_author_articles: []
 awards: []
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 <!-- Research interests: one paragraph (100–150 words) on the research questions, crop/weed systems, and methods. Shown under "Research Interests". -->

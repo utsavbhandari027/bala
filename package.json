@@ -9,7 +9,7 @@
     "pubs": "node scripts/fetch-publications.mjs"
   },
   "dependencies": {
-    "astro": "^7.3.5",
+    "astro": "7.4.1",
     "flag-icons": "^7.6.0",
     "js-yaml": "^5.4.2"
   }

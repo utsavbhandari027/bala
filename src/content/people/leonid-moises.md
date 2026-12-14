@@ -5,7 +5,6 @@ role: Visiting Scholar, PhD Student
 team: field                 # pi | lab | field | digital | application | alumni
 category: visiting            # pi | associate | student | visiting
 order: 31
-is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/leonid-moises.jpg   #; square, ≥600px. Empty = initials tile
 email: "lcm483 (at) msstate.edu"
@@ -59,7 +58,6 @@ first_author_articles: []
 awards: []
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 Leonid is a public servant from Mozambique and a PhD candidate in Plant Protection at the Federal University of Alagoas (UFAL), Brazil, based at the Campus of Engineering and Agricultural Sciences and affiliated with LATEP (Production Technology Laboratory) in the Weed Biology and Management group. The doctoral research quantifies how sugarcane straw residue and simulated rainfall affect the bioavailability and soil dynamics of bicyclopyrone, a herbicide not yet registered in Brazil that holds strong potential for weed control in green, mechanically harvested sugarcane. At Mississippi State University, as a visiting scholar with the Bala team, Leonid studies the dynamics of bicyclopyrone applied over rye straw mulch, drawing on MSU's infrastructure and expertise to develop practical, science-based weed management technologies for crop producers. After completing the PhD, Leonid plans to share these insights with the academic communities of Brazil, Mozambique, and beyond, and to help advance weed science in Mozambique, where the field is still developing.

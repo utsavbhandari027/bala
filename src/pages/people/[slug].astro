@@ -5,10 +5,10 @@ import Avatar from '../../components/Avatar.astro';
 import Icon from '../../components/Icon.astro';
 import PubItem from '../../components/PubItem.astro';
 import Flag from '../../components/Flag.astro';
-import { currentPeople, alumni, projects, publications, autoPublications, url, shortName, safeEmail } from '../../lib/data';
+import { currentPeople, projects, publications, autoPublications, url, shortName, safeEmail, inlineMd } from '../../lib/data';
 
 export function getStaticPaths() {
-  return [...currentPeople, ...alumni].map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  return currentPeople.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: any };
 const { Content } = p;
@@ -42,6 +42,7 @@ const classification = p.status === 'alumni' ? 'Alumni'
   : p.category === 'pi' ? 'Principal investigator'
   : p.category === 'associate' ? 'Research Associate'
   : p.category === 'student' ? (p.role.startsWith('MS') ? 'MS Student' : 'PhD Student')
+  : p.category === 'undergrad' ? 'Undergraduate Student'
   : 'Visiting Scholar';
 const links = [
   ['Personal website', L.website, 'globe'], ['LinkedIn', L.linkedin, 'linkedin'], ['GitHub', L.github, 'github'],
@@ -51,7 +52,7 @@ const links = [
 const name = shortName(p.name);
 ---
 <Base title={name.replace(/^Dr\.\s*/, '')} description={`${p.name}, ${p.role}, Bala Lab, Mississippi State University.`}>
-  <PageHero eyebrow={classification} title={name} lede={p.program || p.role} back={{ label: 'People', href: url('/people/') }}>
+  <PageHero eyebrow={classification} title={name} lede={p.program || p.role} back={{ label: 'Team', href: url('/people/') }}>
     <div slot="top" class="portrait rise"><Avatar person={p} size={260} /></div>
     {(p.email || p.phone || p.office) && (
       <ul class="contact rise-3">
@@ -108,13 +109,13 @@ const name = shortName(p.name);
           <div>
             <div class="head"><div class="eyebrow">Publications</div><h2>Journal Articles</h2></div>
             <ul class="pub-list">{shownArticles.map((a) => <PubItem pub={a} />)}</ul>
-            {p.category === 'pi' && articles.length > articleLimit && <a class="link" style="margin-top:20px" href={url('/publications/')}>All publications →</a>}
+            {p.category === 'pi' && articles.length > articleLimit && <a class="link" style="margin-top:20px" href={url('/publications/')}>All publications</a>}
           </div>
         )}
         {myProjects.length > 0 && (
           <div>
             <div class="head"><div class="eyebrow">Research</div><h2>Projects</h2></div>
-            <ul class="rows">{myProjects.map((x) => <li style="grid-template-columns:1fr"><a class="title" href={url(`/research/projects/${x.slug}/`)}>{x.title}</a></li>)}</ul>
+            <ul class="rows">{myProjects.map((x) => <li style="grid-template-columns:1fr" set:html={inlineMd(x.title)} />)}</ul>
           </div>
         )}
         {(awards.length > 0 || memberships.length > 0) && (

@@ -40,7 +40,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${place.lat},${place.lon}&z=16&
   <section class="section">
     <div class="wrap">
       <div class="grid grid-3">
-        <div class="card"><span class="card__icon"><Icon name="mail" /></span><span class="card__meta">Email</span><h3>lad425 (at) msstate.edu</h3></div>
+        <div class="card card--lift"><span class="card__icon"><Icon name="mail" /></span><span class="card__meta">Email</span><h3>lad425 (at) msstate.edu</h3></div>
         <a class="card" href="tel:6623252598"><span class="card__icon"><Icon name="phone" /></span><span class="card__meta">Phone</span><h3>(662) 325-2598</h3></a>
         <a class="card" href="https://www.google.com/maps/search/Hill+Agriculture+Science+Building+Mississippi+State+University"><span class="card__icon"><Icon name="map-pin" /></span><span class="card__meta">Address</span>
           <h3>Hill Agriculture Science Building</h3><p>46 Old Bully Blvd<br />Mississippi State, MS 39762</p></a>
@@ -53,7 +53,7 @@ const mapEmbed = `https://maps.google.com/maps?q=${place.lat},${place.lon}&z=16&
         </div>
         <div class="map-foot">
           <span class="muted">{place.name}, 46 Old Bully Blvd, Mississippi State, MS 39762</span>
-          <a class="btn btn--line" href={directions} target="_blank" rel="noopener">Get directions <Icon name="arrow" /></a>
+          <a class="btn btn--line" href={directions} target="_blank" rel="noopener">Get directions</a>
         </div>
       </div>
     </div>
@@ -61,6 +61,9 @@ const mapEmbed = `https://maps.google.com/maps?q=${place.lat},${place.lon}&z=16&
 </Base>
 
 <style>
+  /* The email card is not a link (the address is written with "(at)" against scrapers), but it lifts on hover like the phone and address cards. */
+  .card--lift:hover { border-color: var(--maroon); box-shadow: 0 18px 40px -24px rgba(128,0,32,.65); transform: translateY(-3px); }
+  .card--lift:hover h3 { color: var(--accent-600); }
   .openings { padding-bottom: 0; }
   .opening { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: clamp(20px, 4vw, 40px); align-items: start; }
   .opening + .opening { margin-top: 20px; }

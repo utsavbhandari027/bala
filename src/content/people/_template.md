@@ -2,10 +2,9 @@
 name: Firstname Lastname
 slug: firstname-lastname
 role: PhD Student
-team: lab                 # pi | lab | field | digital | application | alumni
-category: student            # pi | associate | student | visiting
-order: 10                    # associate 1-3, PhD 10-19, MS 20-29, visiting scholars 30-39
-is_lead: false
+team: lab                 # pi | lab | field | digital | application (see src/data/teams.yml)
+category: student            # pi | associate | student | visiting | undergrad
+order: 10                    # associate 1-3, PhD 10-19, MS 20-29, visiting scholars 30-39, undergraduates 40-49
 status: current          # current | alumni | draft
 photo: ""                # e.g. /img/people/firstname-lastname.jpg; square, ≥600px. Empty = initials tile
 email: ""                # write as "netid (at) msstate.edu", never with @
@@ -39,9 +38,8 @@ first_author_articles: []
 #    volume: "73"
 #    doi: "10.xxxx/xxxxx"
 awards: []
-# alumni only:
+# When this person leaves: fill these two in and move this file into src/content/people/alumni/
 graduated: ""
-thesis_title: ""
-current_position: ""
+current_position: ""     # e.g. "Weed Scientist, Corteva Agriscience"
 ---
 <!-- Research interests: one paragraph (100–150 words) on the research questions, crop/weed systems, and methods. Shown under "Research Interests". -->

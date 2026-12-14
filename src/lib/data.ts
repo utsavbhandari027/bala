@@ -25,11 +25,46 @@ const collect = (mods: Record<string, MdModule>) =>
       hasBody: m.rawContent().replace(/<!--[\s\S]*?-->/g, '').trim() !== '',
     }));
 
-const allPeople = collect(import.meta.glob('../content/people/*.md', { eager: true }))
-  .sort((a: any, b: any) => a.order - b.order) as any[];
+// Current members live in src/content/people/. Moving a file into src/content/people/alumni/
+// makes that person an alumnus: they get a row in the Alumni list and no profile page.
+const memberFiles = collect(import.meta.glob('../content/people/*.md', { eager: true }));
+const alumniFiles = collect(import.meta.glob('../content/people/alumni/*.md', { eager: true }))
+  .map((p: any) => (p.status === 'draft' ? p : { ...p, status: 'alumni' }));
+const allPeople = [...memberFiles, ...alumniFiles]
+  .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99)) as any[];
 export const people = allPeople.filter((p) => p.status !== 'draft');
 export const currentPeople = people.filter((p) => p.status !== 'alumni');
-export const alumni = people.filter((p) => p.status === 'alumni');
+
+// Alumni rows: group, degree label, and years are worked out from the person's file,
+// so a current member's file can be moved into alumni/ unchanged (add graduated + current_position).
+export const alumniGroups = [
+  { id: 'phd', label: 'PhD & Postdocs' },
+  { id: 'ms', label: 'MS Students' },
+  { id: 'visiting', label: 'Visiting Scholars' },
+  { id: 'undergrad', label: 'Undergraduates' },
+];
+const alumniGroupOf = (p: any) => {
+  if (alumniGroups.some((g) => g.id === p.alumni_group)) return p.alumni_group;
+  if (p.category === 'undergrad') return 'undergrad';
+  if (p.category === 'visiting') return 'visiting';
+  if (p.category === 'student' && /^(MS|M\.S\.)/i.test(p.role ?? '')) return 'ms';
+  return 'phd';
+};
+const alumniDegreeOf = (p: any, group: string) => {
+  if (p.degree) return p.degree;
+  if (/postdoc/i.test(p.role ?? '')) return 'Postdoc';
+  if (p.category === 'associate') return 'Research Associate';
+  return { phd: 'PhD', ms: 'MS', visiting: 'Visiting Scholar', undergrad: 'Undergraduate' }[group];
+};
+const endYear = (p: any) => Number(String(p.years ?? p.graduated ?? '').match(/(\d{4})\D*$/)?.[1] ?? 0);
+export const alumni = people.filter((p) => p.status === 'alumni').map((p) => {
+  const group = alumniGroupOf(p);
+  const years = p.years || [p.start_year, p.graduated].filter(Boolean).join('–');
+  return { ...p, alumniGroup: group, degreeLabel: alumniDegreeOf(p, group), yearsLabel: String(years), endYear: endYear(p) };
+}).sort((a, b) => b.endYear - a.endYear || a.name.replace(/^Dr\.\s*/, '').localeCompare(b.name.replace(/^Dr\.\s*/, '')));
+
+const teams = loadYaml('teams');
+export const teamOf = (id = '') => teams.find((t: any) => t.id === id);
 
 export const projects = collect(import.meta.glob('../content/projects/*.md', { eager: true }))
   .sort((a: any, b: any) => b.start - a.start) as any[];
@@ -84,4 +119,6 @@ export const boldAuthors = (pub: any) => {
   return a;
 };
 
-export const pubLink = (pub: any) => (pub.doi ? `https://doi.org/${pub.doi}` : pub.url || '');
+/** Link for a publication: its DOI, or its url if that is a plain http(s) address (never javascript: etc.). */
+export const pubLink = (pub: any) =>
+  pub.doi ? `https://doi.org/${encodeURI(String(pub.doi).trim())}` : /^https?:\/\//i.test(pub.url ?? '') ? pub.url : '';

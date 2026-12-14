@@ -1,10 +1,33 @@
+# Generated files (rebuilt automatically; never edit or commit)
 node_modules/
 dist/
 .astro/
 
-# macOS metadata
-.DS_Store
-._*
+# Local-only documentation (not needed to build or deploy the site)
+GUIDE.md
+
+# Unfinished member profiles: kept on this computer until they are complete
+src/content/people/_drafts/
 
 # Raw member submissions (CVs, bios) contain private info: keep outside the repo
 Lab_infos/
+*.docx
+*.doc
+*.pdf
+
+# Secrets and local settings
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+._*
+Thumbs.db
+*:Zone.Identifier
+*Zone.Identifier

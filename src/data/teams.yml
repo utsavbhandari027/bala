@@ -1,0 +1,10 @@
+# The lab's research teams. Each person's `team:` field and each project's `teams:` list use these ids.
+# The name is shown under each member on the Team page.
+- id: field
+  name: Field Team
+- id: lab
+  name: Lab Team
+- id: digital
+  name: Digital Agriculture Team
+- id: application
+  name: Application Technology Team

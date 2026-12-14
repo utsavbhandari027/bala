@@ -5,7 +5,6 @@ role: PhD Student
 team: digital                 # pi | lab | field | digital | application | alumni
 category: student            # pi | associate | student | visiting
 order: 10
-is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/utsav-bhandari.jpg
 email: "ub63 (at) msstate.edu"
@@ -61,7 +60,6 @@ awards:
   - "William C. Claypool Scholarship, Utah State University (2025–2026)"
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 Utsav's research lies at the intersection of precision agriculture, computer vision, and autonomous systems. The work focuses on label-efficient deep learning architectures, particularly semi-supervised and transfer-learning approaches, that address the scarcity of annotated agricultural datasets. Utsav uses high-resolution UAV and satellite imagery to build robust deep learning models optimized for real-time inference on edge devices. Beyond this, Utsav works on abiotic stress detection in plants, post-harvest technologies to reduce food waste, and agricultural extension that helps farmers and stakeholders develop better farming systems.

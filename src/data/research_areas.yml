@@ -1,53 +1,51 @@
-- id: herbicide-physiology
-  title: Herbicide Physiology
-  icon: sprout
-  image: /img/placeholder-lab.svg
-  blurb: How herbicides are absorbed, translocated, and metabolized, and how weeds evolve resistance.
-  description: >-
-    The lab studies how herbicides enter plants, move to their target sites, and are broken down,
-    and how weed populations such as *Echinochloa colona* and *Sagittaria montevidensis* evolve
-    target-site and metabolic resistance. Work combines whole-plant dose–response assays with
-    biochemical and gene-expression analyses.
-  questions:
-    - Which metabolic pathways confer multiple resistance in barnyardgrass and junglerice?
-    - How does environmental stress change herbicide uptake and efficacy?
-- id: precision-weed-management
-  title: Precision Weed Management
+# Research areas shown on the homepage and the Research page.
+# Projects (src/content/projects/*.md) are grouped under the first area in their `areas:` list.
+# Keep each id unique: it is used for links such as /research/#herbicide-resistance.
+
+- id: herbicide-resistance
+  title: Herbicide Resistance
   icon: map-pin
-  image: /img/placeholder-field.svg
-  blurb: Remote sensing and machine learning to map weeds and target control where it is needed.
+  blurb: Detecting, diagnosing, and managing herbicide-resistant weeds in soybean, cotton, and corn.
   description: >-
-    Using UAV and satellite imagery with machine-learning models, the lab maps weed infestations
-    and evaluates site-specific management that applies herbicide only where weeds are present.
-  questions:
-    - How accurately can weeds be detected at early growth stages from UAV imagery?
+    The lab runs Mississippi's herbicide resistance testing program and takes part in national
+    efforts to detect, diagnose, and respond to emerging herbicide-resistant weeds. Work spans
+    resistance screening of Palmer amaranth, johnsongrass, and other problem weeds, the
+    mechanisms behind resistance, and management programs that slow its spread.
+
+- id: weed-physiology
+  title: Weed Physiology & Molecular Tools
+  icon: flask
+  blurb: How herbicides act in plants and soil, and new molecular tools such as RNAi.
+  description: >-
+    The lab studies herbicide absorption, translocation, and selectivity, herbicide–crop and
+    herbicide–soil interactions, and the physiological basis of weed competition and control.
+    At the cellular level, the program develops RNA interference (RNAi)-based tools, alone and in
+    synergy with herbicides, as novel options for weed management.
+
+- id: digital-agriculture
+  title: Digital & Precision Agriculture
+  icon: search
+  blurb: UAV and sensor-based remote sensing, machine learning, and see-and-spray technology.
+  description: >-
+    Using UAV and sensor-based remote sensing with machine learning, the lab detects weeds,
+    weed seeds, and herbicide failures, and evaluates site-specific tools such as see-and-spray
+    technology for long-term weed control and economic sustainability.
+
 - id: application-technology
   title: Application Technology
   icon: drone
-  image: /img/placeholder-field.svg
-  blurb: Spray drift, deposition, and drone versus ground application efficiency.
+  blurb: Drone and ground application, spray drift, and deposition in the field and wind tunnel.
   description: >-
-    The lab compares herbicide applications made with spray drones and ground sprayers, measuring
-    deposition, drift, and weed control to develop practical recommendations for growers.
-  questions:
-    - Is herbicide applied by drone as effective as a terrestrial application?
-- id: environmental-fate
-  title: Environmental Fate
-  icon: droplets
-  image: /img/placeholder-lab.svg
-  blurb: Persistence, leaching, and dissipation of herbicides in soil and water.
-  description: >-
-    Research on how soil moisture, drainage, and management affect the persistence and carryover
-    of herbicides such as S-metolachlor and imidazolinones in rice and soybean systems.
-  questions:
-    - How does soil moisture govern S-metolachlor persistence?
-- id: alternative-weed-control
-  title: Alternative Weed Control
+    Through the Mississippi Application Technology Laboratory, the team evaluates drone-based
+    and ground application of herbicides, insecticides, and cover crop seed, measuring spray
+    deposition, coverage, and drift in the field and under controlled wind-tunnel conditions to
+    improve the accuracy, efficiency, and environmental stewardship of pesticide application.
+
+- id: integrated-weed-management
+  title: Integrated & Regenerative Weed Management
   icon: leaf
-  image: /img/placeholder-lab.svg
-  blurb: RNAi, novel delivery systems, and non-chemical tactics for resilient weed management.
+  blurb: Cover crops, organic and regenerative systems, and harvest weed seed control.
   description: >-
-    The lab develops RNA interference (RNAi) approaches for weed control, including chitosan
-    nanoparticle carriers for dsRNA delivery, alongside cultural and non-chemical tactics.
-  questions:
-    - Can nanoparticle carriers deliver functional dsRNA into weed tissues?
+    Applied research on cover crops, living mulches, organic and regenerative production systems,
+    and harvest weed seed control, together with integrated weed management approaches that
+    reduce reliance on synthetic inputs while keeping weed control dependable.

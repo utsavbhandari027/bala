@@ -1,21 +1,21 @@
 ---
-name: Alejandra Díaz-Riaño
-slug: alejandra-diaz-riano
-role: PhD Student
-team: lab                 # pi | lab | field | digital | application | alumni
-category: student            # pi | associate | student | visiting
-order: 11
-is_lead: false
+name: Rodrigo Tanaka
+slug: rodrigo-tanaka
+role: Intern
+team: field                 # pi | lab | field | digital | application | alumni
+category: visiting            # pi | associate | student | visiting
+order: 30
+alumni_group: undergrad
 status: alumni           # current | alumni | draft
-photo: ""                # e.g. /img/people/alejandra-diaz-riano.webp; square, ≥600px. Empty = initials tile
+photo: ""                # e.g. /img/people/rodrigo-tanaka.webp; square, ≥600px. Empty = initials tile
 email: ""
-start_year: ""
-program: "PhD in Weed Science, Agricultural Science and Plant Protection"
+start_year: 2026
+program: ""
 # Chips under the research paragraph; leave any of them empty to hide it.
 hometown: ""             # 🏠 e.g. "Butwal, Nepal"
 location: ""             # 📍 e.g. "Starkville, MS, USA"
 position: ""             # 🧰 e.g. "Graduate Research Assistant"
-cite_names: ["Riaño, A. D."]   # how this name appears in author lists (bolded automatically)
+cite_names: []   # how this name appears in author lists (bolded automatically)
 links:
   website: ""              # personal website
   orcid: ""
@@ -40,8 +40,7 @@ first_author_articles: []
 #    doi: "10.xxxx/xxxxx"
 awards: []
 # alumni only:
-graduated: ""
-thesis_title: ""
-current_position: ""
+graduated: 2026
+current_position: "XYZ Company"
 ---
 <!-- Research interests: one paragraph (100–150 words) on the research questions, crop/weed systems, and methods. Shown under "Research Interests". -->

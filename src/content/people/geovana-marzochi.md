@@ -5,7 +5,6 @@ role: Intern
 team: field                 # pi | lab | field | digital | application | alumni
 category: visiting            # pi | associate | student | visiting
 order: 32
-is_lead: false
 status: current          # current | alumni | draft
 photo: /img/people/geovana-marzochi.jpg                # square, ≥600px. Empty = initials tile
 email: "gr604 (at) msstate.edu"
@@ -50,7 +49,6 @@ awards:
   - "Undergraduate Research Scholarship, FAPESP (2023–2024)"
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 The project with which Geovana is affiliated aims to identify and monitor potential cases of herbicide resistance in weeds within the state of Mississippi, as well as to investigate control strategies for these species. The project seeks to contribute to the development of more resilient cropping systems through the adoption of efficient management practices for specific weeds, particularly in areas where herbicide resistance occurs. In addition to her research activities, Geovana also supports the wider Bala team across its projects and day-to-day operations.

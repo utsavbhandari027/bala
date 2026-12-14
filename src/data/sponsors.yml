@@ -1,19 +1,124 @@
-# Sponsors, funding agencies, and donors shown as cards on the Acknowledgments page.
-# Each entry becomes one card.
+# Sponsors, funding agencies, and partners shown as cards on the Acknowledgments page.
+# Each entry becomes one card. Cards are grouped under the heading in `group`.
 #
-# To add one: copy the MAFES entry below and fill it in.
+# To add one: copy an entry below and fill it in.
 #   name:     shown under the logo
-#   url:      the card links here (opens their website); leave "" for no link
+#   group:    University programs | Federal agencies | Brazilian agencies | Commodity boards | Industry donors
 #   logo:     put the image in public/img/sponsors/ and write /img/sponsors/<file>.png
-#   logo_bg:  background behind the logo; use a dark colour for white logos, "" for white
+#             leave "" to show the name in place of a logo
+#   logo_bg:  background behind the logo; "" for the default maroon (white logos and names show best)
 #   note:     optional short line under the name
 #
 # Not yet confirmed for publication (add back when approved):
-#   Dr. Glover B. Triplett Endowment; Department of Agricultural Science and Plant Protection
-#   (https://www.pss.msstate.edu); Mississippi State University Extension (https://extension.msstate.edu)
+#   Dr. Glover B. Triplett Endowment; Department of Agricultural Science and Plant Protection;
+#   Mississippi State University Extension
 
+# --- University programs ---
 - name: Mississippi Agricultural and Forestry Experiment Station (MAFES)
-  url: https://www.mafes.msstate.edu/
+  group: University programs
   logo: /img/sponsors/mafes-logo-white.png
   logo_bg: "#5D1725"
+  note: "Including the MAFES Special Research Initiative"
+
+# --- Federal agencies ---
+- name: USDA National Institute of Food and Agriculture (NIFA)
+  group: Federal agencies
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: USDA Natural Resources Conservation Service (NRCS)
+  group: Federal agencies
+  logo: ""
+  logo_bg: ""
+  note: "Conservation Innovation Grants"
+- name: USDA Agricultural Research Service (ARS)
+  group: Federal agencies
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Southern Integrated Pest Management Center
+  group: Federal agencies
+  logo: ""
+  logo_bg: ""
+  note: ""
+
+# --- Brazilian agencies (funded Dr. Avila's program in Brazil, 2009–2022, and current graduate students) ---
+- name: National Council for Scientific and Technological Development (CNPq), Brazil
+  group: Brazilian agencies
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Coordination for the Improvement of Higher Education Personnel (CAPES), Brazil
+  group: Brazilian agencies
+  logo: ""
+  logo_bg: ""
+  note: "Graduate student support"
+- name: Research Support Foundation of Rio Grande do Sul (FAPERGS), Brazil
+  group: Brazilian agencies
+  logo: ""
+  logo_bg: ""
+  note: ""
+
+# --- Commodity boards ---
+- name: United Soybean Board
+  group: Commodity boards
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Mississippi Soybean Promotion Board
+  group: Commodity boards
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Mississippi Corn Promotion Board
+  group: Commodity boards
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Cotton Incorporated
+  group: Commodity boards
+  logo: ""
+  logo_bg: ""
+  note: ""
+
+# --- Industry donors ---
+- name: Corteva Agriscience
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Syngenta
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Helena Agri-Enterprises
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Ethox Chemicals
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: AMVAC
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: Adjuvants Unlimited (AU Solutions)
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: BASF Agricultural Solutions
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
+  note: ""
+- name: JTI (Japan Tobacco International)
+  group: Industry donors
+  logo: ""
+  logo_bg: ""
   note: ""

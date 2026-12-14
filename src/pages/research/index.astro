@@ -2,44 +2,91 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import { researchAreas, projects, url, inlineMd, clean } from '../../lib/data';
+import { researchAreas, projects, inlineMd, clean } from '../../lib/data';
+
+// Each project is listed under the first research area in its `areas:` list.
+// Clicking an area card shows the names of its projects in the panel below the cards.
+const statusRank: Record<string, number> = { active: 0, upcoming: 1, completed: 2 };
+const areas = researchAreas.map((a: any) => ({
+  ...a,
+  projects: projects
+    .filter((p) => (p.areas ?? [])[0] === a.id)
+    .sort((x, y) => (statusRank[x.status] ?? 3) - (statusRank[y.status] ?? 3) || y.start - x.start),
+}));
 ---
-<Base title="Research" description="Research areas and projects of the Bala Lab: herbicide physiology, precision weed management, application technology, environmental fate, and alternative weed control.">
-  <PageHero eyebrow="Research" title="From the nozzle to the soil"
-    lede="We follow a herbicide from the spray nozzle to its target site in the plant and into the soil, and use that understanding to design weed management that stays effective." />
+<Base title="Research" description="Research areas and projects of the Bala Lab: herbicide resistance, weed physiology and RNAi, digital agriculture, application technology, and integrated weed management.">
+  <PageHero eyebrow="Research" title="From the field to the laboratory"
+    lede="We integrate weed physiology, digital agriculture, and application technology to develop sustainable, precise weed management for row-crop and specialty systems." />
 
   <section class="section">
     <div class="wrap">
       <div class="head"><div class="eyebrow">Research areas</div><h2>What we study</h2></div>
-      <div class="grid grid-3">
-        {researchAreas.map((a, i) => (
-          <article class="card" id={a.id}>
+      <div class="grid grid-3 areas">
+        {areas.map((a: any) => (
+          <article class="card area" id={a.id} role="button" tabindex="0" aria-expanded="false" aria-controls={`projects-${a.id}`} data-area={a.id}>
             <span class="card__icon"><Icon name={a.icon} /></span>
-            <span class="card__meta">Area 0{i + 1}</span>
             <h3>{a.title}</h3>
             <div class="area-text" set:html={`<p>${inlineMd(clean(a.description))}</p>`} />
+            {a.projects.length > 0 && (
+              <span class="card__foot link">View {a.projects.length} project{a.projects.length > 1 ? 's' : ''}</span>
+            )}
           </article>
         ))}
       </div>
-    </div>
-  </section>
 
-  <section class="section bg-stone" id="projects">
-    <div class="wrap">
-      <div class="head"><div class="eyebrow">Projects</div><h2>Current work</h2></div>
-      <div class="grid grid-3">
-        {projects.map((p) => (
-          <a class="card" href={url(`/research/projects/${p.slug}/`)}>
-            <span class="card__meta">{p.status} · {p.start}{p.end ? `–${p.end}` : '–present'}</span>
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
-            <span class="card__foot link">Read more <Icon name="arrow" /></span>
-          </a>
+      <div class="project-panels" id="projects">
+        {areas.map((a: any) => (
+          <div class="project-panel" id={`projects-${a.id}`} hidden>
+            <div class="project-panel__head">
+              <span class="card__icon"><Icon name={a.icon} /></span>
+              <h3>{a.title}: projects</h3>
+            </div>
+            {a.projects.length > 0
+              ? <ol class="project-list">{a.projects.map((p: any) => <li set:html={inlineMd(p.title)} />)}</ol>
+              : <p class="muted">Projects in this area will be listed soon.</p>}
+          </div>
         ))}
       </div>
     </div>
   </section>
 </Base>
+
 <style>
   .area-text :global(p) { margin: 0; color: var(--ink-2); font-size: .9375rem; }
+  .area { cursor: pointer; }
+  .area:hover, .area:focus-visible, .area[aria-expanded="true"] { border-color: var(--maroon); box-shadow: 0 18px 40px -24px rgba(128,0,32,.65); }
+  .area:hover, .area:focus-visible { transform: translateY(-3px); }
+  .area:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+  .area[aria-expanded="true"] h3 { color: var(--accent-600); }
+  .project-panels { scroll-margin-top: 96px; }
+  .project-panel { margin-top: 40px; padding: 32px; border: 1px solid var(--maroon); border-radius: var(--radius); background: var(--stone); scroll-margin-top: 96px; }
+  .project-panel[hidden] { display: none; }
+  .project-panel__head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .project-panel__head h3 { margin: 0; font-size: 1.25rem; }
+  .project-panel__head .card__icon { margin: 0; }
+  .project-list { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 48px; }
+  .project-list li { break-inside: avoid; margin-bottom: 10px; color: var(--ink); font-size: 1rem; line-height: 1.45; }
+  .project-list li::marker { color: var(--maroon); font-weight: 700; }
+  @media (max-width: 760px) { .project-list { columns: 1; } .project-panel { padding: 24px; } }
 </style>
+
+<script>
+  // Clicking (or pressing Enter/Space on) an area card shows that area's project list; clicking it again hides it.
+  const cards = [...document.querySelectorAll<HTMLElement>('.area[data-area]')];
+  const open = (id: string | null, scroll = true) => {
+    for (const c of cards) {
+      const on = c.dataset.area === id;
+      c.setAttribute('aria-expanded', String(on));
+      document.getElementById(`projects-${c.dataset.area}`)!.hidden = !on;
+    }
+    if (id && scroll) document.getElementById(`projects-${id}`)!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  for (const c of cards) {
+    const toggle = () => open(c.getAttribute('aria-expanded') === 'true' ? null : c.dataset.area!);
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
+  // Links from the homepage (/research/#herbicide-resistance) open that area's list.
+  const fromHash = location.hash.slice(1);
+  if (cards.some((c) => c.dataset.area === fromHash)) open(fromHash);
+</script>

@@ -5,7 +5,6 @@ role: Research Associate II, Application Technology Team Lead
 team: application             # pi | lab | field | digital | application | alumni
 category: associate            # pi | associate | student | visiting
 order: 3
-is_lead: true
 status: current          # current | alumni | draft
 photo: ""                # e.g. /img/people/bryant-byrd.jpg; square, ≥600px. Empty = initials tile
 email: "wbb185 (at) msstate.edu"
@@ -43,7 +42,6 @@ first_author_articles: []
 awards: []
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 Bryant Byrd is a Research Associate II at Mississippi State University whose research interests center on agricultural spray application technology, pesticide drift, and the development of practical, science-based solutions that improve application effectiveness while reducing off-target movement. He earned a Bachelor of Science in Horticulture and a Master of Agriculture in Entomology from Auburn University, where he developed an interest in the biological and environmental factors that influence crop protection systems.

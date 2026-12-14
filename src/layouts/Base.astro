@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { url } from '../lib/data';
 interface Props { title?: string; description?: string }
-const { title, description = 'The Bala Lab at Mississippi State University studies herbicide science, precision agriculture, remote sensing, and application technology for weed management.' } = Astro.props;
+const { title, description = 'The Bala Lab at Mississippi State University integrates weed physiology, herbicide resistance, digital agriculture, and application technology for sustainable weed management.' } = Astro.props;
 const fullTitle = title ? `${title} | Bala Lab` : 'Bala Lab | Weed Science at Mississippi State University';
 ---
 <!doctype html>
@@ -20,7 +20,7 @@ const fullTitle = title ? `${title} | Bala Lab` : 'Bala Lab | Weed Science at Mi
   <link rel="icon" href={url('/img/bala-lab-logo.png')} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&family=Source+Sans+3:wght@400;600;700&display=swap" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

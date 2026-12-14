@@ -3,28 +3,29 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Avatar from '../../components/Avatar.astro';
 import Icon from '../../components/Icon.astro';
-import { currentPeople, alumni, url, shortName, safeEmail } from '../../lib/data';
+import { currentPeople, alumni, alumniGroups, teamOf, url, shortName, safeEmail } from '../../lib/data';
 
 const pi = currentPeople.find((p) => p.category === 'pi');
 const { Content: PiBio } = pi;
 const byName = (a: any, b: any) => shortName(a.name).localeCompare(shortName(b.name));
 const classificationLabels: Record<string, string> = {
   associate: 'Research Associates', student: 'PhD Students', ms: 'MS Students',
-  visiting: 'Visiting Scholars',
+  visiting: 'Visiting Scholars', undergrad: 'Undergraduate Students',
 };
 const currentGroups = [
   { id: 'research-associates', category: 'associate' },
   { id: 'phd-students', category: 'student', filter: (p: any) => !p.role.startsWith('MS') },
   { id: 'ms-students', category: 'ms', filter: (p: any) => p.role.startsWith('MS') },
   { id: 'visiting-scholars', category: 'visiting' },
+  { id: 'undergraduate-students', category: 'undergrad' },
 ].map((g) => ({
   ...g, title: classificationLabels[g.category],
   members: currentPeople.filter((p) => p.category === (g.category === 'ms' ? 'student' : g.category) && (!g.filter || g.filter(p))).sort(byName),
 })).filter((g) => g.members.length);
-const alumniMembers = alumni.sort(byName);
+const alumniTabs = alumniGroups.map((g) => ({ ...g, count: alumni.filter((p) => p.alumniGroup === g.id).length })).filter((g) => g.count);
 ---
-<Base title="People" description="Faculty, research associates, graduate students, visiting scholars, and alumni of the Bala Lab at Mississippi State University.">
-  <PageHero eyebrow="Members" title="The people behind the research" lede="Researchers advancing weed science and management techniques" />
+<Base title="Team" description="Faculty, research associates, graduate and undergraduate students, visiting scholars, and alumni of the Bala Lab at Mississippi State University.">
+  <PageHero eyebrow="Team" title="The people behind the research" lede="Researchers advancing weed science and management techniques" />
 
   <section class="section">
     <div class="wrap">
@@ -36,7 +37,7 @@ const alumniMembers = alumni.sort(byName);
           <p class="pi__role">{pi.role}</p>
           <div class="prose"><PiBio /></div>
           <div class="btn-row" style="margin-top:28px">
-            <a class="btn btn--line" href={url(`/people/${pi.slug}/`)}>Full profile <Icon name="arrow" /></a>
+            <a class="btn btn--line" href={url(`/people/${pi.slug}/`)}>Full profile</a>
             <span class="muted">{safeEmail(pi.email)}</span>
           </div>
         </div>
@@ -55,6 +56,7 @@ const alumniMembers = alumni.sort(byName);
               <a class="card person" href={url(`/people/${p.slug}/`)}>
                 <Avatar person={p} size={112} />
                 <h3>{shortName(p.name)}</h3>
+                {teamOf(p.team) && <p class="person__team">{teamOf(p.team).name}</p>}
               </a>
             ))}
           </div>
@@ -63,18 +65,33 @@ const alumniMembers = alumni.sort(byName);
     </div>
   </section>
 
-  {alumniMembers.length > 0 && (
+  {alumni.length > 0 && (
     <section class="section" id="alumni-members">
       <div class="wrap">
-        <div class="head"><div class="eyebrow">Bala Lab</div><h2>Alumni Members</h2></div>
-        <div class="grid grid-4">
-          {alumniMembers.map((p) => (
-            <a class="card person person--alumni" href={url(`/people/${p.slug}/`)}>
-              <Avatar person={p} size={112} />
-              <h3>{shortName(p.name)}</h3>
-            </a>
-          ))}
+        <div class="head"><h2>Alumni Members <span class="count">{alumni.length}</span></h2></div>
+        <div class="alumni-tools">
+          <div class="alumni-tabs" role="tablist" aria-label="Filter alumni">
+            <button type="button" role="tab" aria-selected="true" data-group="all">All <span>({alumni.length})</span></button>
+            {alumniTabs.map((g) => <button type="button" role="tab" aria-selected="false" data-group={g.id}>{g.label} <span>({g.count})</span></button>)}
+          </div>
+          <label class="alumni-search">
+            <Icon name="search" size={16} />
+            <input type="search" placeholder="Search by name, year, position…" aria-label="Search alumni" />
+          </label>
         </div>
+        <ul class="alumni-list">
+          {alumni.map((p, i) => (
+            <li hidden={i >= 10} data-group={p.alumniGroup} data-text={`${p.name} ${p.degreeLabel} ${p.yearsLabel} ${p.current_position ?? ''}`.toLowerCase()}>
+              <span class="alumni-list__name">{shortName(p.name)}</span>
+              <span class="alumni-list__years">{[p.degreeLabel, p.yearsLabel].filter(Boolean).join(', ')}</span>
+              <span class="alumni-list__now">{p.current_position || 'XYZ Company'}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="alumni-empty" hidden>No alumni match your search.</p>
+        {alumni.length > 10 && (
+          <div class="alumni-more"><button type="button" class="btn btn--line" aria-expanded="false">Show more</button></div>
+        )}
       </div>
     </section>
   )}
@@ -90,5 +107,76 @@ const alumniMembers = alumni.sort(byName);
   .member-group + .member-group { margin-top: 56px; }
   .member-group__head { margin-bottom: 20px; }
   .member-group__head h3 { margin: 0; font-size: 1.25rem; }
-  @media (max-width: 760px) { .pi { grid-template-columns: 1fr; } }
+  .person__team { margin: 6px 0 0; font-size: .8125rem; color: var(--muted); }
+
+  .count { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 11px; border: 1px solid var(--accent-200, var(--rule)); border-radius: 999px;
+    background: var(--accent-50); color: var(--maroon); font: 700 .8125rem/1.4 var(--font-sans); letter-spacing: 0; }
+  .alumni-tools { display: grid; gap: 18px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--rule); }
+  .alumni-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .alumni-tabs button { padding: 7px 13px; border: 1px solid var(--rule); border-radius: 8px; background: var(--stone); color: var(--ink); font: 600 .8125rem/1.3 var(--font-sans); cursor: pointer;
+    transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+  .alumni-tabs button span { color: var(--muted); font-weight: 500; }
+  .alumni-tabs button:hover { border-color: var(--maroon); }
+  .alumni-tabs button[aria-selected="true"] { background: var(--maroon); border-color: var(--maroon); color: var(--white); }
+  .alumni-tabs button[aria-selected="true"] span { color: rgba(255,255,255,.75); }
+  .alumni-search { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--stone); color: var(--muted); }
+  .alumni-search:focus-within { border-color: var(--maroon); }
+  .alumni-search input { flex: 1; min-width: 0; padding: 11px 0; border: 0; background: transparent; font: inherit; font-size: .9375rem; color: var(--ink); outline: none; }
+  .alumni-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .alumni-list li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 14px 20px; }
+  .alumni-list li + li { border-top: 1px solid var(--rule); }
+  .alumni-list li[hidden] { display: none; }
+  .alumni-list__name { font-weight: 600; color: var(--ink); }
+  .alumni-list__years { font-size: .8125rem; color: var(--muted); }
+  .alumni-list__now { margin-left: auto; text-align: right; color: var(--ink-2); font-size: .9375rem; }
+  .alumni-empty { margin: 20px 0 0; color: var(--muted); }
+  .alumni-more { margin-top: 24px; text-align: center; }
+  .alumni-more[hidden] { display: none; }
+  @media (max-width: 760px) {
+    .pi { grid-template-columns: 1fr; }
+    .alumni-list__now { flex-basis: 100%; margin-left: 0; text-align: left; }
+  }
 </style>
+
+<script>
+  // Alumni filter tabs and search (works without a page reload; the full list is in the HTML).
+  const section = document.getElementById('alumni-members');
+  if (section) {
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('.alumni-tabs button')];
+    const rows = [...section.querySelectorAll<HTMLLIElement>('.alumni-list li')];
+    const input = section.querySelector<HTMLInputElement>('.alumni-search input')!;
+    const empty = section.querySelector<HTMLElement>('.alumni-empty')!;
+    const more = section.querySelector<HTMLElement>('.alumni-more');
+    const moreBtn = more?.querySelector('button');
+    const LIMIT = 10; // the "All" tab shows only the 10 most recent until "Show more" is clicked
+    let group = 'all';
+    let expanded = false;
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      const limited = group === 'all' && !q && !expanded;
+      let matches = 0;
+      for (const r of rows) {
+        const ok = (group === 'all' || r.dataset.group === group) && (!q || r.dataset.text!.includes(q));
+        if (ok) matches++;
+        r.hidden = !ok || (limited && matches > LIMIT);
+      }
+      empty.hidden = matches > 0;
+      if (more && moreBtn) {
+        more.hidden = !(group === 'all' && !q && matches > LIMIT);
+        moreBtn.textContent = expanded ? 'Show less' : 'Show more';
+        moreBtn.setAttribute('aria-expanded', String(expanded));
+      }
+    };
+    moreBtn?.addEventListener('click', () => {
+      expanded = !expanded;
+      apply();
+      if (!expanded) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      group = t.dataset.group!;
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      apply();
+    }));
+    input.addEventListener('input', apply);
+  }
+</script>

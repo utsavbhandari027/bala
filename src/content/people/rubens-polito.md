@@ -1,11 +1,10 @@
 ---
 name: Dr. Rubens Antonio Polito
 slug: rubens-polito
-role: Research Associate, Lab Team Lead
+role: Research Associate II, Lab Team Lead
 team: lab                 # pi | lab | field | digital | application | alumni
 category: associate            # pi | associate | student | visiting
 order: 1
-is_lead: true
 status: current          # current | alumni | draft
 photo: ""                # e.g. /img/people/rubens-polito.webp; square, ≥600px. Empty = initials tile
 email: ""
@@ -41,7 +40,6 @@ first_author_articles: []
 awards: []
 # alumni only:
 graduated: ""
-thesis_title: ""
 current_position: ""
 ---
 <!-- Research interests: one paragraph (100–150 words) on the research questions, crop/weed systems, and methods. Shown under "Research Interests". -->
