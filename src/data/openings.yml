@@ -2,6 +2,53 @@
 # status: open | closed  (closed positions are hidden; with none open, Contact shows "No current openings")
 # flyer: optional image, e.g. /img/openings/phd-2027.png (put the file in public/img/openings/)
 # description / apply: text shown beside the flyer
+# location: optional, shown in the line above the title
+# description: paragraphs (separate them with a blank line, using "|" as below)
+# sections: optional, each with a heading and any of: text (paragraph), items (bullet list), ordered: true (numbered list), note (paragraph after the list)
+# apply_url: optional link to the application form; shown as an "Apply here" button
+# closing: optional last line
+- title: "Funded Ph.D. Position in Plant Molecular Biology and RNAi"
+  level: PhD
+  status: open
+  flyer: /img/openings/phd-rnai-2027.jpg
+  start: "Summer or Fall 2027"
+  location: "Mississippi State University, Starkville, Mississippi, USA"
+  apply: "Please read the application instructions carefully before applying."
+  description: |
+    The Weed Science Research Group at Mississippi State University is seeking a Ph.D. student to join a funded research project developing RNA interference (RNAi) technologies for weed management.
+
+    We are seeking a molecular biologist with plant experience. This is a laboratory-intensive molecular biology position, not a general agronomy or field weed science role.
+
+    The selected student will investigate gene function, RNAi targets, gene silencing, and plants' molecular and physiological responses to RNA-based treatments.
+  sections:
+    - heading: Required qualifications
+      items:
+        - M.S. degree (or expected before enrollment) in molecular biology, plant molecular biology, biotechnology, genetics, biochemistry, plant science, or a related discipline
+        - Strong hands-on training in molecular biology
+        - Experience with plant systems, tissues, or gene-expression research
+        - Experience with RNA/DNA extraction, PCR, RT-qPCR, gel electrophoresis, gene-expression analysis
+        - Strong experimental, data-analysis, and writing skills
+        - Ability to work independently and collaborate in a multidisciplinary team
+    - heading: Preferred experience
+      items:
+        - RNA interference and gene-silencing systems
+        - dsRNA design, synthesis, purification, or delivery
+        - Cloning and vector construction
+        - Primer design and sequence analysis
+        - Plant transformation or transient-expression systems
+        - Bioinformatics or transcriptomic analysis
+    - heading: Assistantship
+      text: "The assistantship includes a competitive stipend, tuition support, and health insurance, based at Mississippi State University in Starkville, MS. Final selection is contingent upon meeting admission requirements of the relevant MSU graduate program."
+    - heading: Application instructions
+      text: "Applications must be submitted through the online form. Please do not send materials by email, LinkedIn, or other social media; these will not be reviewed. Before starting the form, please have the following materials ready:"
+      ordered: true
+      items:
+        - A current CV
+        - Unofficial undergraduate and graduate transcripts
+        - A one-page statement (~500 words) on your research interests, molecular biology training, plant research experience, interest in RNAi, and career goals
+        - Contact information for three professional references
+  apply_url: "https://lnkd.in/efzrAdjp"
+  closing: "Please share with qualified candidates interested in advancing sustainable weed management through plant molecular biology and RNAi."
 - title: "PhD Assistantship: Digital Weed Management"
   level: PhD
   team: digital

@@ -5,14 +5,13 @@ import Avatar from '../../components/Avatar.astro';
 import Icon from '../../components/Icon.astro';
 import PubItem from '../../components/PubItem.astro';
 import Flag from '../../components/Flag.astro';
-import { currentPeople, projects, publications, autoPublications, url, shortName, safeEmail, inlineMd } from '../../lib/data';
+import { currentPeople, publications, autoPublications, url, shortName, safeEmail } from '../../lib/data';
 
 export function getStaticPaths() {
   return currentPeople.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: any };
 const { Content } = p;
-const myProjects = projects.filter((x) => (x.people ?? []).includes(p.slug));
 const myPubs = publications.filter((x) => (x.lab_authors ?? []).includes(p.slug));
 // Journal articles are shown only for people with an ORCID iD in links.orcid.
 // Hand-entered first-author articles and lab publications come first (they win on duplicates),
@@ -102,7 +101,7 @@ const name = shortName(p.name);
     </div>
   </section>
 
-  {(articles.length > 0 || myProjects.length > 0 || awards.length > 0 || memberships.length > 0) && (
+  {(articles.length > 0 || awards.length > 0 || memberships.length > 0) && (
     <section class="section bg-stone">
       <div class="wrap work">
         {articles.length > 0 && (
@@ -110,12 +109,6 @@ const name = shortName(p.name);
             <div class="head"><div class="eyebrow">Publications</div><h2>Journal Articles</h2></div>
             <ul class="pub-list">{shownArticles.map((a) => <PubItem pub={a} />)}</ul>
             {p.category === 'pi' && articles.length > articleLimit && <a class="link" style="margin-top:20px" href={url('/publications/')}>All publications</a>}
-          </div>
-        )}
-        {myProjects.length > 0 && (
-          <div>
-            <div class="head"><div class="eyebrow">Research</div><h2>Projects</h2></div>
-            <ul class="rows">{myProjects.map((x) => <li style="grid-template-columns:1fr" set:html={inlineMd(x.title)} />)}</ul>
           </div>
         )}
         {(awards.length > 0 || memberships.length > 0) && (

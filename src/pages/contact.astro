@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { openings, clean, url } from '../lib/data';
+import { openings, clean, url, inlineMd } from '../lib/data';
 
 // Map pin for the lab's building. To move the pin, change lat/lon (decimal degrees).
 const place = { name: 'Hill Agriculture Science Building', lat: 33.454438, lon: -88.797313 }; // 46 Old Bully Blvd (plus code F633+Q3)
@@ -22,10 +22,22 @@ const mapEmbed = `https://maps.google.com/maps?q=${place.lat},${place.lon}&z=16&
             </a>
           )}
           <div class="opening__body">
-            <span class="card__meta">{[o.level, o.start && `Starts ${o.start}`].filter(Boolean).join(' · ')}</span>
+            <span class="card__meta">{[o.level, o.start && `Starts ${o.start}`, o.location].filter(Boolean).join(' · ')}</span>
             <h3>{o.title}</h3>
-            {clean(o.description) && <p>{clean(o.description)}</p>}
             {o.apply && <p class="opening__apply">{o.apply}</p>}
+            {clean(o.description).split(/\n\s*\n/).filter(Boolean).map((para) => <p set:html={inlineMd(para)} />)}
+            {(o.sections ?? []).map((sec: any) => (
+              <div class="opening__section">
+                <h4>{sec.heading}</h4>
+                {sec.text && <p set:html={inlineMd(sec.text)} />}
+                {sec.items?.length > 0 && (sec.ordered
+                  ? <ol>{sec.items.map((i: string) => <li set:html={inlineMd(i)} />)}</ol>
+                  : <ul>{sec.items.map((i: string) => <li set:html={inlineMd(i)} />)}</ul>)}
+                {sec.note && <p set:html={inlineMd(sec.note)} />}
+              </div>
+            ))}
+            {o.apply_url && <a class="btn opening__btn" href={o.apply_url} target="_blank" rel="noopener">Apply here</a>}
+            {o.closing && <p class="muted opening__closing">{o.closing}</p>}
           </div>
         </article>
       )) : (
@@ -74,6 +86,14 @@ const mapEmbed = `https://maps.google.com/maps?q=${place.lat},${place.lon}&z=16&
   .opening__flyer img { width: 100%; height: auto; border-radius: calc(var(--radius) - 4px); border: 1px solid var(--rule); }
   .opening__body h3 { margin: 6px 0 10px; }
   .opening__apply { font-weight: 600; }
+  .opening__section { margin-top: 22px; }
+  .opening__section h4 { margin: 0 0 8px; color: var(--maroon); font-size: 1.05rem; }
+  .opening__section ul, .opening__section ol { margin: 0 0 10px; padding-left: 1.3em; }
+  .opening__section li { margin-bottom: 4px; }
+  .opening__section li::marker { color: var(--maroon); }
+  .opening__btn { margin-top: 24px; }
+  .opening__closing { margin: 18px 0 0; }
+  .opening__flyer { position: sticky; top: 112px; }
   @media (max-width: 760px) { .opening { grid-template-columns: 1fr; } }
   .map-block { margin-top: clamp(40px, 5vw, 64px); }
   .map { height: clamp(320px, 45vw, 460px); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: #f1f1f1; z-index: 0; }
